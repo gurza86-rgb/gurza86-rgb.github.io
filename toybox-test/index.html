@@ -1460,6 +1460,7 @@ function rollCrate(c,i){ // random but fair: the first two always grow the squad
     if(!pool.length)pool=[['power',1]];
     let tot=0;for(const q of pool)tot+=q[1];let x=r*tot;k=pool.find(q=>(x-=q[1])<0)[0];
     if(k==='add')v=(late?4:2)+Math.floor(rS()*(late?4:3));if(k==='mul')v=rS()<.15?3:2}
+  if(noGrow()&&(k==='add'||k==='mul'||k==='mystery')){const U=[['shots',shots<4],['rapid',rate<1.6],['power',pow<1.6],['gun',gun<GUN.length-1],['ammo',ammo<2]].filter(q=>q[1]);k=U.length?U[Math.floor(rS()*U.length)][0]:rS()<.15?pickSpecial():'power';v=1} /* v2.29 */
   Object.assign(c,{kind:k,v,color:BOXC[Math.floor(rS()*BOXC.length)],pat:Math.floor(rS()*4),shape:0})
 }
 function crateLabel(c){const k=c.kind;return ITEM[k]?itemName(k):k==='add'?'+'+c.v:k==='mul'?'×'+c.v:k==='gun'?gunName(Math.min(gun+1,GUN.length-1)).toUpperCase():k==='ammo'?ammoName(Math.min(2,ammo+1)).toUpperCase():k==='shots'?tr('shotsN',{n:Math.min(4,shots+1)}):k==='rapid'?tr('rapid'):k==='power'?tr('power'):'?'}
@@ -1701,7 +1702,7 @@ function hitCrate(c,dmg){
   c.on=false;if(c.pair)for(const o of CR)if(o!==c&&o.pair===c.pair&&o.on){o.on=false;JUICE.burst(o.x,o.y,{n:14,colors:['#ccc','#fff'],speed:160,life:.45,size:6,gravity:0});JUICE.pop(o.x,o.y-20,tr('gone'),{color:'#aaa',size:16,life:.6})}
   if(!crates)firstCrateT=t;crates++;prog.mul3++;JUICE.gate(c.x,c.y,true);JUICE.sfx('crate');JUICE.shake(.3,180);JUICE.hitstop(40);
   JUICE.burst(c.x,c.y+20,{n:26,colors:['#b07a42','#8a5a2e','#d9a566','#ffd23f'],speed:380,life:.8,size:8,shape:'square',gravity:700});
-  if(c.kind==='mystery'){const opts=['add','mul','rapid','power'];c.kind=opts[Math.floor(rP()*4)];c.v=c.kind==='add'?3+Math.floor(rP()*4):2;JUICE.pop(c.x,c.y-30,'?? '+crateLabel(c),{color:'#ffd23f',size:22,life:1})}
+  if(c.kind==='mystery'){const opts=noGrow()?['rapid','power','rapid','power']:['add','mul','rapid','power'];c.kind=opts[Math.floor(rP()*4)];c.v=c.kind==='add'?3+Math.floor(rP()*4):2;JUICE.pop(c.x,c.y-30,'?? '+crateLabel(c),{color:'#ffd23f',size:22,life:1})}
   if(c.kind==='add')grow(c.v,tr('squadN',{n:c.v}));
   else if(c.kind==='shots'){shots=Math.min(4,shots+1)}
   else if(c.kind==='rapid'){rate=Math.min(1.7,rate*1.25)}
@@ -1849,7 +1850,7 @@ function update(dt){updRoad(dt);updBlk(dt);
   if(rowQ>0){rowT-=dt;if(rowT<=0){rowT=.3;rowQ--;INSURGE=1;for(let c=0;c<3;c++)clump(BARR[c].on?3:4,c,-30);INSURGE=0}}
   bossUpdate(dt);
   if(t<RUN_SEC&&!(STAGE.boss&&t>=SG.boss.at)){spawnAcc+=RATE(t)*dt;const sz=step(SG.clump,t);while(spawnAcc>=sz){spawnAcc-=sz;const o=openAt(),c=rS()<.65?o[Math.floor(rS()*o.length)]:Math.floor(rS()*3);clump(sz,c,-30)}}
-  while(dropI<DROPS.length&&t>=DROPS[dropI][0]){const [,cols,hp]=DROPS[dropI++];for(const c of cols){const b=BARR[c];if(b.on||BARR.filter(x=>x.on).length>=2)continue;Object.assign(b,{on:true,hp,max:hp,hitT:0,drop:1,yo:(rG()*2-1)*H*.08})}}
+  while(dropI<DROPS.length&&t>=DROPS[dropI][0]){const [,cols,hp]=DROPS[dropI++];for(const c of cols){const b=BARR[c];if(b.on||BARR.filter(x=>x.on).length>=2)continue;const bh=blockHP(hp);Object.assign(b,{on:true,hp:bh,max:bh,hitT:0,drop:1,yo:(rG()*2-1)*H*.08})}}
   for(let c=0;c<3;c++){const b=BARR[c];if(!b.on)continue;if(b.hitT>0)b.hitT-=dt;
     if(b.drop>0){b.drop-=dt*2.8;if(b.drop<=0){b.drop=0;JUICE.shake(.3,200);JUICE.sfx('boom');JUICE.burst(colX(c),BAR(c),{n:14,colors:['#d9b77c','#c9a66b','#fff'],speed:200,life:.5,size:7,gravity:300})}}
     if(b.hp<=0)breakBarr(c)}
@@ -2480,9 +2481,11 @@ window.TB_onEnt=()=>{goldSync();if($('mapv')&&!$('mapv').hidden&&$('mapv').datas
 
 
 /* ---- v2.27 endless front-line cap + upgrade reset ---- */
-var TBV='v2.28';
-function capS(){return EK?Math.min(MAXS,30+5*(EK-1)):MAXS} /* endless: 30 shooters, +5 per segment, max 80; the rest are reserves */
-function eReset(b){shots=1+Math.round((shots-1)/3);rate=b.rate+(rate-b.rate)/3;pow=b.pow+(pow-b.pow)/3;gun=Math.round(gun/3);ammo=Math.round(ammo/3)} /* keep 1/3 of upgrades */
+var TBV='v2.29';
+function noGrow(){return EK&&army>=capS()} /* endless: front line full -> no troop boxes */
+function blockHP(h){return noGrow()?Math.max(h,Math.round(curDPS()*Math.min(2.5,.3+.15*EK))):h} /* endless: blocks last longer in later segments */
+function capS(){return EK?Math.min(MAXS,20+4*(EK-1)):MAXS} /* endless: 30 shooters, +5 per segment, max 80; the rest are reserves */
+function eReset(b){shots=1+Math.round((shots-1)/4);rate=b.rate+(rate-b.rate)/4;pow=b.pow+(pow-b.pow)/4;gun=Math.round(gun/4);ammo=Math.floor(ammo/4)} /* keep 1/3 of upgrades */
 (function(){const f=()=>{if(window.TB_RELEASE)return;const d=document.createElement('div');d.textContent=TBV;d.style.cssText='position:fixed;left:4px;bottom:2px;font:10px system-ui,sans-serif;color:rgba(255,255,255,.5);z-index:99;pointer-events:none';document.body.appendChild(d)};document.body?f():addEventListener('DOMContentLoaded',f)})();
 /* ---- v2.26 firepower balance ---- */
 var HUDA=0,RFT=-9;
