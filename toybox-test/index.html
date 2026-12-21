@@ -267,7 +267,7 @@ const JUICE=(()=>{
     try{const b=Uint8Array.from(atob(SMPSRC[k]),c=>c.charCodeAt(0)).buffer;AC.decodeAudioData(b,buf=>{SMP[k]=buf},()=>{delete SMP[k]})}catch(e){delete SMP[k]}}}
   function sample(name){const m=SMAP[name],b=m&&SMP[m[0]];if(!b||b===1)return false;const a=ac();if(!a)return true;if(muted||!sfxOn)return true;
     const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=m[1];s.connect(g);g.connect(master);s.start();return true}
-  function unlock(){const a=ac();if(a&&a.state==='suspended')a.resume()}
+  function unlock(){const a=ac();if(a&&a.state!=='running'&&a.state!=='closed')a.resume().catch(()=>{})}
   function tone(f,dur,type,vol,slide,delay){
     const a=ac();if(!a||muted||!sfxOn)return;const t=a.currentTime+(delay||0);
     const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);
@@ -414,7 +414,7 @@ const JUICE=(()=>{
   return {cfg,
     init(o={}){ctx=o.ctx||null;quality=o.quality||'auto';W=o.w||0;H=o.h||0;
       const u=()=>{unlock();musicStart()};addEventListener('pointerdown',u,{passive:true});
-      document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});},
+      document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else unlock()});addEventListener('pageshow',()=>{if(AC)unlock()});addEventListener('focus',()=>{if(AC)unlock()});},
     size(w,h){W=w;H=h},setQuality(q){quality=q},mute(m){muted=!!m},
     setSfx(on){sfxOn=!!on},samples(m){SMPSRC=m||null;decodeSamples()},setMusic(on){musOn=!!on;on?musicStart():musicStop()},song:()=>musSong<0?'':SONGS[musSong].name,songs:()=>SONGS.map(s=>s.name),
     playSong(k){musSong=k;musStep=0;musLoop=0},
@@ -2173,7 +2173,7 @@ function curveStage(sg){if(Q.has('nocurve'))return sg;const{s,Wf,F}=curveF(sg.id
   if(EK&&o.mix){const R=Math.floor((EK-1)/3);if(R){o.rate=o.rate.map(([tt,v])=>[tt,+(v*Math.min(1.6,1+.15*R)).toFixed(2)]);o.mix={...o.mix,toughMax:Math.min(.95,o.mix.toughMax+.08*R),boom:o.mix.boom/(1+.3*R)}}} /* v2.27: each upgrade reset adds enemies */ /* v2.25: mid-HP share grows and TNT shrinks with troops over the baseline */ /* v2.20 endless troop correction: count + tough share first */
   if(sg.boss){const b=sg.boss,K=BOSS_K[b.name]??b.hpK??1;o.boss={...b,hp:Math.round((s===10?CURVE.fin:CURVE.mid)*F*K),dmg:+(1.3*Math.sqrt(Wf)).toFixed(2)}}
   return o}
-function loadStage(id){SG=curveStage(STAGES[id]||STAGES['W01-S01']);if(Q.has('nogim'))SG={...SG,gim:null,dev:null};setRank(Q.has('rank')?+Q.get('rank'):RANK_OVR>=0?RANK_OVR:EK?rankNow():rankFor(+SG.id.slice(1,3)||1));TNTP=EK?.15/(1+ET)/(1+.3*Math.floor((EK-1)/3)):Math.min(.4,.15+.05*((SAVE.n||{})[SG.id]||0));stageQuests(); /* v2.20 test rank picker; early TNT grows with losses on this stage */ /* v2.15: rank comes from stars */RUN_SEC=SG.sec;BRUTES=SG.big;SURGES=SG.surges;CRATES=SG.crates;DROPS=SG.gates;
+function loadStage(id){if(!EK){EHP=1;EB=0;ET=0} /* v2.34: campaign never keeps the endless toughness */SG=curveStage(STAGES[id]||STAGES['W01-S01']);if(Q.has('nogim'))SG={...SG,gim:null,dev:null};setRank(Q.has('rank')?+Q.get('rank'):RANK_OVR>=0?RANK_OVR:EK?rankNow():rankFor(+SG.id.slice(1,3)||1));TNTP=EK?.15/(1+ET)/(1+.3*Math.floor((EK-1)/3)):Math.min(.4,.15+.05*((SAVE.n||{})[SG.id]||0));stageQuests(); /* v2.20 test rank picker; early TNT grows with losses on this stage */ /* v2.15: rank comes from stars */RUN_SEC=SG.sec;BRUTES=SG.big;SURGES=SG.surges;CRATES=SG.crates;DROPS=SG.gates;
   CR=CRATES.map(c=>({...c,on:false,y:0,hpNow:0,hitT:0,sq:0}));setCast(new URLSearchParams(location.search).get('cast')||SG.set);
   const q=new URLSearchParams(location.search);rS=mulberry(+(q.get('sseed')||SG.seed));playSeed=+(q.get('pseed')||Math.floor(Math.random()*1e9));rP=mulberry(playSeed);
   // brick walls: same times, sizes and hp as the stage, but which lanes they block is shuffled every play (never the same lanes twice in a row)
@@ -2482,13 +2482,13 @@ window.TB_onEnt=()=>{goldSync();if($('mapv')&&!$('mapv').hidden&&$('mapv').datas
 
 
 /* ---- v2.27 endless front-line cap + upgrade reset ---- */
-var TBV='v2.33';var FR=0,PA=0;
+var TBV='v2.34';var FR=0,PA=0;
 function frontN(){return EK?Math.min(Math.floor(FR),capS(),army):Math.min(MAXS,army)}
 function frTick(dt){const f0=Math.floor(FR);if(!EK){FR=Math.min(MAXS,army);PA=army;return 0}
   FR+=army-PA;PA=army;const tg=Math.min(capS(),army);FR=Math.max(0,Math.min(tg,FR));if(FR<tg)FR=Math.min(tg,FR+dt*2); /* v2.32: reserves refill 1 per 0.5 s */
   if(Math.floor(FR)!==f0)formation();return 0}var EHPD=1;
 function eHPD(){const R=Math.floor((EK-1)/3),inflow=(45+3.5*EK)*Math.min(1.6,1+.15*R);return Math.min(5,Math.max(1,curDPS()/(.9*inflow)))} /* v2.30: endless enemy toughness follows firepower */
-function noGrow(){return EK&&army>=capS()} /* endless: front line full -> no troop boxes */
+function noGrow(){return EK&&army>=2*capS()} /* endless: front line full -> no troop boxes */
 function blockHP(h){return noGrow()?Math.max(h,Math.round(curDPS()*Math.min(2.5,.3+.15*EK))):h} /* endless: blocks last longer in later segments */
 function capS(){return EK?Math.min(MAXS,10+(EK-1)):MAXS} /* endless: 30 shooters, +5 per segment, max 80; the rest are reserves */
 function eReset(b){shots=1+Math.round((shots-1)/4);rate=b.rate+(rate-b.rate)/4;pow=b.pow+(pow-b.pow)/4;gun=Math.round(gun/4);ammo=Math.floor(ammo/4)} /* keep 1/3 of upgrades */
