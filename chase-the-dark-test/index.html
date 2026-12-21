@@ -169,6 +169,7 @@
   .prem-card.gold { border-color: rgba(250,204,21,0.7); }
   .prem-card h4 { font-size: 14px; margin-bottom: 4px; }
   .prem-card p { font-size: 11px; color: #cbd5e1; margin-bottom: 6px; line-height: 1.4; word-break: keep-all; }
+  .lic-list { width: min(94vw, 680px); text-align: left; } .lic-list h4 { font-size: 13px; color: #ffc93c; margin-top: 10px; } .lic-list p { font-size: 12px; color: #cbd5e1; overflow-wrap: anywhere; } .lic-txt { font-size: 11px !important; line-height: 1.4; }
   .prem-foot { margin-top: 6px; font-size: 12px; color: #cbd5e1; }
   .ward-card small.prem { color: #ffc93c; }
   /* ---------- 오버레이 ---------- */
@@ -360,10 +361,11 @@
       <svg id="map-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="map-top">
         <button id="map-back" class="map-btn hidden" data-t="mapBack">← 전체 지도</button>
-        <div id="map-title" class="map-title">CHASE THE DARK<small>v3.1</small></div>
+        <div id="map-title" class="map-title">CHASE THE DARK<small>v3.2</small></div>
         <span id="map-avg" class="map-chip hidden">★ 0</span>
         <span id="map-gems" class="map-chip">💎 0</span>
         <button id="daily-btn" class="map-btn" data-t="daily">⚡ 일일 도전</button>
+        <button id="endless-btn" class="map-btn" data-t="endlessB">♾ 무한 모드</button>
         <button id="shop-btn" class="map-btn" data-t="shop">🛠 강화·설정</button>
         <button id="ward-btn" class="map-btn" data-t="ward">👘 옷장</button>
         <button id="play-btn" class="map-btn go">▶ 이어하기</button>
@@ -381,7 +383,7 @@
 
     <div id="menu-ov" class="overlay hidden">
       <button id="shop-close" class="map-btn shop-close" data-t="toMap">← 지도로</button>
-      <div class="badge">v3.1 · <span data-t="shopT">강화·설정</span></div>
+      <div class="badge">v3.2 · <span data-t="shopT">강화·설정</span></div>
       <h1>CHASE THE DARK</h1><div class="subtitle" data-t="subTitle">어둠의 추격</div>
       <p class="sub" data-t="sub">어둠의 그림자가 쫓아와요. 몬스터를 함정으로 유인하고, 손전등으로 톱날을 끄고, 탈출 포털까지 달리세요.</p>
       <div class="legend">
@@ -406,7 +408,21 @@
           <div id="c-basic" class="prem-card"><h4>Basic <span id="pp-basic">$2.99</span></h4><p data-t="basicD">-</p><button id="buy-basic" class="upg-btn" data-t="buyB">구매</button></div>
           <div id="c-up" class="prem-card gold hidden"><h4><span data-t="upT">Premium으로</span> <span id="pp-up">$2.00</span></h4><p data-t="upD">-</p><button id="buy-up" class="upg-btn" data-t="buyB">구매</button></div>
         </div>
-        <div class="prem-foot"><button id="restore-btn" class="np-btn" data-t="restore">구매 복원</button> <span id="iap-msg"></span></div>
+        <div class="prem-foot"><button id="restore-btn" class="np-btn" data-t="restore">구매 복원</button> <button id="privacy-btn" class="np-btn hidden" data-t="privacyB">개인정보 선택</button> <button id="lic-btn" class="np-btn" data-t="licB">오픈소스 라이선스</button> <span id="iap-msg"></span></div>
+      </div>
+    </div>
+
+    <div id="lic-ov" class="overlay hidden">
+      <button id="lic-close" class="map-btn shop-close" data-t="licClose">← 돌아가기</button>
+      <h2 class="ward-h" data-t="licT">오픈소스 라이선스</h2>
+      <p class="sub" data-t="licIntro">-</p>
+      <div class="lic-list">
+        <h4>Capacitor (@capacitor/core, android, app, preferences, splash-screen)</h4><p>MIT License · Copyright (c) 2017-present Drifty Co.</p>
+        <h4>@capacitor-community/admob</h4><p>MIT License · Copyright (c) 2021 Capacitor Community</p>
+        <h4>@capgo/native-purchases</h4><p>Mozilla Public License 2.0 · https://mozilla.org/MPL/2.0/ · Source code: https://github.com/Cap-go/capacitor-native-purchases</p>
+        <h4>AndroidX (Jetpack) libraries</h4><p>Apache License 2.0 · https://www.apache.org/licenses/LICENSE-2.0</p>
+        <h4>Google Mobile Ads SDK · User Messaging Platform SDK · Google Play Billing Library</h4><p>Google terms · https://developers.google.com/terms · https://developer.android.com/studio/terms</p>
+        <h4>MIT License</h4><p class="lic-txt">Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
       </div>
     </div>
 
@@ -481,6 +497,10 @@
   for (const k in I18N.fr) I18N.fr[k] = I18N.fr[k].replace(/ ([!?:;»])/g, '\u202f$1');
   // v2.5: 모든 문구가 11개 언어 번역표(TT)에 들어 있어요. 다음 개발판의 새 문구는 여기에 영어·한국어만 먼저 넣어요.
   const TT_DEV = { tapStart: ["Tap to start", "화면을 눌러 시작"],
+    privacyB: ['Privacy choices', '개인정보 선택'], licB: ['Open-source licenses', '오픈소스 라이선스'], licT: ['Open-source licenses', '오픈소스 라이선스'], licClose: ['← Back', '← 돌아가기'],
+    licIntro: ['The app is built with these open-source and third-party components. Thank you to their authors.', '이 앱은 아래 오픈소스·외부 구성 요소로 만들었어요. 만든 분들께 감사드려요.'], endlessB: ['♾ Endless', '♾ 무한 모드'], endLock: ['Endless mode opens after clearing all 80 stages, or with Premium.', '무한 모드는 80스테이지를 모두 깨거나 Premium이면 열려요.'],
+    segN: ['Section {n} · World {w}', '구간 {n} · 월드 {w}'], segBoss: ['Section {n} · Boss!', '구간 {n} · 보스!'], hudSeg: ['SECTION {n}', '구간 {n}'],
+    endT: ['Endless · reached section {n}', '무한 모드 · 구간 {n}까지'], endD: ['Score {s} · Best: section {b}, {bs} points · +{g}💎', '점수 {s} · 최고 기록 구간 {b}, {bs}점 · 보석 +{g}'], endNew: ['🏆 New endless record!', '🏆 무한 모드 새 기록!'],
     rvH: ['Run again?', '한 번 더 달릴까요?'], rvNote: ['Push the dark back and keep running from here. Once per run.', '어둠을 뒤로 밀어내고 그 자리에서 이어 달려요. 한 판에 한 번이에요.'],
     rvAd: ['📺 Watch an ad to continue', '📺 광고 보고 이어하기'], rvFree: ['▶ Continue', '▶ 바로 이어하기'], rvEnd: ['See results', '결과 보기'], ftRevive: ['Back in the race!', '다시 출발!'],
     dblAd: ['📺 Watch an ad: 💎 x2 (+{g})', '📺 광고 보고 보석 2배 (+{g})'], dblFree: ['💎 x2 (+{g})', '보석 2배 받기 (+{g})'], dblDone: ['💎 Doubled! You got {g} gems this run.', '보석 2배! 이번 판에 {g}개를 받았어요.'],
@@ -1245,6 +1265,7 @@
       vol: { music: num(v.music, 0.7, 0, 1), sfx: num(v.sfx, 0.9, 0, 1) },
       muted: !!o.muted, migrated: !!o.migrated,
       cos: { o: Math.round(num(o.cos && o.cos.o, 0, 0, 11)), l: Math.round(num(o.cos && o.cos.l, 0, 0, 12)) }, // v3.0 꾸미기 (v3.1 Premium 4세트)
+      endl: { seg: Math.floor(num(o.endl && o.endl.seg, 0, 0)), score: Math.floor(num(o.endl && o.endl.score, 0, 0)) }, // v3.2 무한 모드 최고 기록
       own: { premium: !!(o.own && o.own.premium), basic: !!(o.own && o.own.basic) }, adRuns: Math.floor(num(o.adRuns, 0, 0)), // v3.1 결제·광고
       promo: Array.from({ length: 8 }, (_, w) => !!(o.promo && o.promo[w])), wardNew: !!o.wardNew,
       lang: typeof o.lang === 'string' && I18N[o.lang] ? o.lang : '', // v2.0 '' = 기기 언어 자동
@@ -1346,6 +1367,21 @@
       boss: s === 9 ? w + 1 : 0,                    // v2.4: 모든 월드의 10번은 보스
       newRate: [0.2, 0.2, 0.3, 0.3, 0.3, 0.3, 0.35, 0.35, 0.4, 0.3][s] // 그 월드의 새 적·새 함정 비율
     };
+  }
+  let ENDLESS = false;
+  const SEG_START = 10, SEG_END = 40; // 첫 구간은 0초부터, 이후 구간은 10~40초 구간을 30초 동안 달려요
+  function endCfg(k) {
+    const w = Math.floor(k / 5) % 8, i = k % 5, loop = Math.floor(k / 40);
+    const c = stageCfg(w, i === 4 ? 9 : 1 + i * 2);
+    return Object.assign(c, { lanterns: false, water: false, dark: c.dark * (1 + 0.015 * k + 0.06 * loop), spawn: c.spawn * (1 + 0.01 * k) });
+  }
+  const endOpen = () => OPEN_ALL || PREM() || prog().every(r => r.every(v => v >= 0));
+  function nextSeg() {
+    G.seg++; SC = endCfg(G.seg);
+    THEME = THEME_FORCED || (SC.swamp ? THEMES.swamp : WORLD_THEMES[SC.w] || THEMES.mist);
+    G.elapsed = SEG_START; G.warnIdx = 1; G.last10 = false; G.boss = null; G.bossDone = false; G.phase = '';
+    banner = { t: LT(SC.boss ? 'segBoss' : 'segN', { n: G.seg + 1, w: SC.w + 1 }), life: 2.4 };
+    G.gems += 3; addText(P.x, P.y - 28, '+3💎', C.gem); SND.portal();
   }
   function stageMult(w, s) { return stageCfg(w, s).dark; }
 
@@ -1507,7 +1543,7 @@
     $('map-avg').classList.toggle('hidden', w < 0);
     $('map-avg').textContent = LT('avg', { a: fmtAvg(avg) }) + (w >= 0 ? ' · ' + (promoted(w) ? LT('promoDone', { n: worldStars(w) }) : LT('promoStar', { n: worldStars(w) })) : '');
     const wb = $('ward-btn'); if (wb) wb.classList.toggle('dot', !!save.wardNew);
-    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v3.1</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
+    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v3.2</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
     const n = w < 0 ? nextStage() : nextInWorld(w);
     const pb = $('play-btn');
     pb.classList.toggle('hidden', !n);
@@ -1904,7 +1940,8 @@
     $('revive-ov').classList.add('hidden');
     daily = isDaily;
     if (daily) STAGE = null;
-    SC = STAGE ? stageCfg(STAGE.w, STAGE.s) : null;
+    ENDLESS = ENDLESS && !daily && !STAGE; G.endless = ENDLESS; G.seg = 0; G.runT = 0;
+    SC = STAGE ? stageCfg(STAGE.w, STAGE.s) : (ENDLESS ? endCfg(0) : null);
     THEME = THEME_FORCED || (SC && SC.swamp ? THEMES.swamp : (SC && WORLD_THEMES[SC.w]) || THEMES.mist);
     // v1.9 일일 도전은 날짜, 스테이지는 월드·스테이지 번호로 코스가 정해져요. 촉수는 따로 굴려서 다른 출현에 영향을 주지 않아요
     const seed = daily ? +todayKey().replace(/-/g, '') : STAGE ? 7919 * (STAGE.w + 1) + 131 * (STAGE.s + 1) + 20261214 : 0;
@@ -1943,6 +1980,7 @@
     resetJoy();
     ['menu-ov', 'map-ov', 'draft-ov', 'end-ov', 'pause-ov'].forEach(id => $(id).classList.add('hidden'));
     $('hud').classList.remove('hidden');
+    if (ENDLESS) banner = { t: LT('segN', { n: 1, w: 1 }), life: 2.6 };
     if (STAGE) banner = { t: `${LT('worldN', { n: `${STAGE.w + 1}-${STAGE.s + 1}` })} · ${STAGE.s === 9 ? WORLDS[STAGE.w].gate : LT('sk' + STAGE.s)}`, life: 2.6 };
     mode = 'play';
     duck = 1; applyVol(); musDark(false); SND.start();
@@ -2010,7 +2048,7 @@
     resetJoy();
     $('hud').classList.add('hidden');
     const gain = Math.max(1, Math.round(G.gems * P.greed * (win ? 1.5 : 1)));
-    save.gems += gain; G.gain = gain; G.dbl = false; G.leaving = false; save.adRuns++;
+    save.gems += gain; G.gain = gain; G.dbl = false; G.leaving = false; if (!G.endless) save.adRuns++;
     // 최고 기록 / 오늘의 도전 기록
     const bst = save.best; let nb = false;
     if (G.elapsed > bst.time + 0.05) { bst.time = G.elapsed; nb = true; }
@@ -2060,7 +2098,17 @@
       if (win && nxt) { nx.classList.remove('hidden'); nx.textContent = nxt.w !== STAGE.w ? LT('openW', { n: nxt.w + 1 }) : LT('nextS', { s: `${nxt.w + 1}-${nxt.s + 1}` }); }
       else if (win && STAGE.s === 9 && STAGE.w < 7) $('end-desc').textContent += ' · ' + LT('worldSoon', { n: STAGE.w + 2 });
     }
-    $('st-time').textContent = `${G.elapsed.toFixed(1)}s`;
+    if (G.endless) {
+      const sc = runScore(false) + G.seg * 100, e = save.endl, nb = G.seg + 1 > e.seg || (G.seg + 1 === e.seg && sc > e.score);
+      if (nb) { e.seg = G.seg + 1; e.score = sc; } else e.score = Math.max(e.score, sc);
+      syncSave();
+      $('end-badge').textContent = 'ENDLESS'; $('end-badge').style.color = '#c4b5fd';
+      $('end-title').textContent = LT('endT', { n: G.seg + 1 });
+      $('end-desc').textContent = LT('endD', { s: sc.toLocaleString(LG), b: e.seg, bs: e.score.toLocaleString(LG), g: gain });
+      const nbE = $('end-newbest'); nbE.textContent = LT('endNew'); nbE.classList.toggle('hidden', !nb);
+      $('end-stars').classList.add('hidden'); $('next-btn').classList.add('hidden');
+    }
+    $('st-time').textContent = `${(G.endless ? G.runT : G.elapsed).toFixed(1)}s`;
     $('st-kills').textContent = G.kills;
     $('st-disarm').textContent = G.disarms;
     $('st-gems').textContent = G.gems;
@@ -2203,14 +2251,14 @@
   const markAd = () => { if (typeof window !== 'undefined') window.CTD_lastAdAt = Date.now(); };
   const lastAd = () => (typeof window !== 'undefined' && window.CTD_lastAdAt) || 0;
   // 전면 광고 (Toybox 기준): 매 판 끝, 첫 5판 없음, 2분 안에 광고를 봤으면 건너뜀, 이번에 보상형을 봤으면 건너뜀, 광고 제거 구매자는 없음
-  const interOk = () => !NOADS() && !G.rw && save.adRuns > 5 && Date.now() - lastAd() >= 120000;
+  const interOk = () => !NOADS() && !G.rw && !G.endless && save.adRuns > 5 && Date.now() - lastAd() >= 120000;
   function leaveEnd(fn) {
     if (G.leaving) return; G.leaving = true;
     if (!interOk()) return fn();
     adInter().then(shown => { if (shown) markAd(); fn(); });
   }
   let rvBusy = false;
-  const canRevive = () => !G.revived && !(TEST && !/revive/.test(QS));
+  const canRevive = () => !G.revived && !G.endless && !(TEST && !/revive/.test(QS));
   function showRevive() {
     mode = 'revive'; G.revived = true; rvBusy = false;
     $('rv-go').textContent = LT(NOADS() ? 'rvFree' : 'rvAd'); $('rv-msg').classList.add('hidden');
@@ -2226,7 +2274,7 @@
   }
   function showDbl() {
     const b = $('dbl-btn'); $('ad-msg').classList.add('hidden');
-    b.classList.toggle('hidden', !(G.gain >= 3)); b.textContent = LT(NOADS() ? 'dblFree' : 'dblAd', { g: G.gain });
+    b.classList.toggle('hidden', !(G.gain >= 3) || !!G.endless); b.textContent = LT(NOADS() ? 'dblFree' : 'dblAd', { g: G.gain });
   }
   function giveDbl() { save.gems += G.gain; G.dbl = true; syncSave(); $('dbl-btn').classList.add('hidden'); const m = $('ad-msg'); m.textContent = LT('dblDone', { g: G.gain * 2 }); m.classList.remove('hidden'); SND.buy(); }
 
@@ -2432,13 +2480,14 @@
       const anyIn = Math.hypot(inp.dx, inp.dy) > 0.05 || ['a','d','w','s','arrowleft','arrowright','arrowup','arrowdown'].some(k => inp.k[k]);
       if (anyIn) G.grace = 0; else return;
     }
-    G.elapsed += dt;
+    G.elapsed += dt; if (G.endless) G.runT += dt;
+    if (G.endless && (SC.boss ? G.bossDone && G.elapsed >= BOSS_AT + 3 : G.elapsed >= SEG_END)) nextSeg();
 
     if (G.elapsed >= 25 && !G.draft25) { G.draft25 = true; openDraft(); return; }
     if (G.elapsed >= 40 && !G.draft40) { G.draft40 = true; openDraft(); return; }
     if (SC && SC.lanterns && !SC.boss && G.elapsed >= PORTAL_AT && G.lit < 3 && !G.lanternNag) { G.lanternNag = true; banner = { t: LT('lanternNag', { n: 3 - G.lit }), life: 2.4 }; SND.warn(); }
     if (SC && SC.boss && !G.boss && G.elapsed >= BOSS_AT) spawnBoss();
-    if (!G.portalOpen && (SC && SC.boss ? G.bossDone : G.elapsed >= PORTAL_AT && (!SC || !SC.lanterns || G.lit >= 3))) {
+    if (!G.endless && !G.portalOpen && (SC && SC.boss ? G.bossDone : G.elapsed >= PORTAL_AT && (!SC || !SC.lanterns || G.lit >= 3))) {
       G.portalOpen = true;
       G.portalX = P.x + PORTAL_DIST;
       addText(P.x + 60, P.y - 30, LT('ftPortal'), '#4ade80');
@@ -2453,7 +2502,7 @@
       if (G.elapsed < BOUNDS[G.warnIdx]) { warnB = { t: LT('warnFast'), life: 1.15 }; SND.warn(); }
       G.warnIdx++;
     }
-    if (!G.last10 && G.elapsed >= PORTAL_AT - 10 && !(SC && SC.boss)) { G.last10 = true; banner = { t: LT('last10'), life: 2.0 }; SND.last10(); }
+    if (!G.last10 && !G.endless && G.elapsed >= PORTAL_AT - 10 && !(SC && SC.boss)) { G.last10 = true; banner = { t: LT('last10'), life: 2.0 }; SND.last10(); }
     const dMult = daily ? 1.12 : 1.0;
 
     if (G.pulseCd > 0) G.pulseCd = Math.max(0, G.pulseCd - dt);
@@ -2885,6 +2934,7 @@
       $('hud-time').textContent = Math.max(0, PORTAL_AT - G.elapsed).toFixed(1);
       if (SC && SC.lanterns && G.elapsed >= PORTAL_AT) { $('hud-title').textContent = LT('hudLantern'); $('hud-time').textContent = `${G.lit}/3`; }
       ratio = Math.min(0.85, (G.elapsed / PORTAL_AT) * 0.85);
+      if (G.endless && !SC.boss) { $('hud-title').textContent = LT('hudSeg', { n: G.seg + 1 }); $('hud-time').textContent = Math.max(0, SEG_END - G.elapsed).toFixed(1); ratio = Math.min(0.85, Math.max(0, (G.elapsed - (G.seg ? SEG_START : 0)) / (SEG_END - (G.seg ? SEG_START : 0))) * 0.85); }
       if (SC && SC.boss) { $('hud-title').textContent = LT('hudBoss'); $('hud-time').textContent = G.boss ? `${G.boss.hits}/3` : Math.max(0, BOSS_AT - G.elapsed).toFixed(1); ratio = G.boss ? 0.85 * G.boss.hits / 3 : 0; }
     }
     $('hud-ind').style.left = `calc(${(ratio * 100).toFixed(1)}% - ${(ratio * 8).toFixed(1)}px)`;
@@ -4583,8 +4633,13 @@
 
   $('play-btn').onclick = () => { ensureAudio(); const n = mapView >= 0 ? nextInWorld(mapView) : nextStage(); if (n) { STAGE = n; startRun(false); } };
   $('daily-btn').onclick = () => { ensureAudio(); startRun(true); };
+  $('endless-btn').onclick = () => {
+    ensureAudio();
+    if (!endOpen()) { $('map-hint').textContent = LT('endLock'); return; }
+    ENDLESS = true; STAGE = null; startRun(false);
+  };
   $('next-btn').onclick = () => { ensureAudio(); const n = STAGE && nextAfter(STAGE.w, STAGE.s); if (n) leaveEnd(() => { STAGE = n; startRun(false); }); };
-  $('shop-btn').onclick = () => { ensureAudio(); syncSave(); refreshPrem(); showPrices(); iapMsg(''); $('menu-ov').classList.remove('hidden'); };
+  $('shop-btn').onclick = () => { ensureAudio(); syncSave(); refreshPrem(); showPrices(); iapMsg(''); { const A = ADS(); $('privacy-btn').classList.toggle('hidden', !(A && A.privacyRequired && A.privacyRequired())); } $('menu-ov').classList.remove('hidden'); };
   $('shop-close').onclick = () => { $('menu-ov').classList.add('hidden'); showMap(mapView); };
   $('map-back').onclick = () => showMap(-1);
   $('map-svg').addEventListener('click', (e) => onMapClick(e));
@@ -4601,10 +4656,10 @@
       rvBusy = false; if (mode !== 'revive') return;
       if (r === 'rewarded') { G.rw = true; markAd(); doRevive(); }
       else if (r === 'unavailable') doRevive(); // 광고를 못 불러오면 그냥 이어해요 (Grovehop 기준)
-      else { const m = $('rv-msg'); m.textContent = LT('adSkip'); m.classList.remove('hidden'); }
+      else { G.rw = true; const m = $('rv-msg'); m.textContent = LT('adSkip'); m.classList.remove('hidden'); }
     });
   };
-  $('rv-end').onclick = () => { if (rvBusy || mode !== 'revive') return; $('revive-ov').classList.add('hidden'); finishRun(false); };
+  $('rv-end').onclick = () => { if (rvBusy || mode !== 'revive') return; G.rw = true; $('revive-ov').classList.add('hidden'); finishRun(false); };
   $('dbl-btn').onclick = () => {
     if (mode !== 'end' || G.dbl || G.leaving || G.dblBusy) return; ensureAudio();
     if (NOADS()) return giveDbl();
@@ -4612,7 +4667,8 @@
     adRewarded().then(r => {
       G.dblBusy = false; if (mode !== 'end' || G.dbl) return;
       if (r === 'rewarded') { G.rw = true; markAd(); giveDbl(); }
-      else { const m = $('ad-msg'); m.textContent = LT(r === 'unavailable' ? 'adNo' : 'adSkip'); m.classList.remove('hidden'); }
+      else if (r === 'unavailable') { G.rw = true; giveDbl(); } // 광고가 안 뜨면 그냥 줘요
+      else { G.rw = true; const m = $('ad-msg'); m.textContent = LT('adSkip'); m.classList.remove('hidden'); }
     });
   };
   // v3.1 배너: 지도와 결과 화면에만 (플레이 중에는 없음)
@@ -4653,6 +4709,9 @@
   $('buy-prem').onclick = () => { if (!PREM()) iapBuy('premium'); };
   $('buy-basic').onclick = () => iapBuy('basic');
   $('buy-up').onclick = () => iapBuy('upgrade');
+  $('privacy-btn').onclick = () => { const A = ADS(); if (A && A.showPrivacyOptions) A.showPrivacyOptions(); };
+  $('lic-btn').onclick = () => { $('lic-ov').classList.remove('hidden'); fitSoon(); };
+  $('lic-close').onclick = () => { $('lic-ov').classList.add('hidden'); };
   $('restore-btn').onclick = () => {
     const I = typeof window !== 'undefined' && window.CTD_IAP;
     if (!I) return iapMsg('iapApp');
@@ -4671,7 +4730,7 @@
   Object.assign(P, { x: 0, y: MID_Y, vx: 0, vy: 0, r: 11, visR: 17, aim: 0, lampLen: 300, lampSpread: 0.33, shield: 0, slowAura: false });
 
   showMap(-1);
-  if (TEST) window.__ctd = { G, P, get save() { return save; }, startRun, get STAGE() { return STAGE; }, set STAGE(v) { STAGE = v; }, get SC() { return SC; }, showMap, stageCfg, starsFor, stageTarget, worldAvg, worldColored, curWorld, runScore, lanterns: () => G.lanterns, BGM, SND, TRACKS, get mode() { return mode; }, traps: () => traps, stageOpen, cosOpen, NOADS, PREM, get interOk() { return interOk(); }, boss: () => G.boss, onIce, monsters: () => monsters, gems: () => gems, tents: () => tents, warn: () => warnB, banner: () => banner, inp };
+  if (TEST) window.__ctd = { G, P, get save() { return save; }, startRun, get STAGE() { return STAGE; }, set STAGE(v) { STAGE = v; }, get SC() { return SC; }, showMap, stageCfg, starsFor, stageTarget, worldAvg, worldColored, curWorld, runScore, lanterns: () => G.lanterns, BGM, SND, TRACKS, get mode() { return mode; }, traps: () => traps, endOpen, get ENDLESS() { return ENDLESS; }, stageOpen, cosOpen, NOADS, PREM, get interOk() { return interOk(); }, boss: () => G.boss, onIce, monsters: () => monsters, gems: () => gems, tents: () => tents, warn: () => warnB, banner: () => banner, inp };
   requestAnimationFrame(loop);
 })();
 </script>
