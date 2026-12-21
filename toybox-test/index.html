@@ -2168,10 +2168,10 @@ function curveStage(sg){if(Q.has('nocurve'))return sg;const{s,Wf,F}=curveF(sg.id
   let tot=0;sg.rate.forEach(([tt,v],i)=>{const t2=i+1<sg.rate.length?sg.rate[i+1][0]:sg.sec;tot+=v*(t2-tt)});const kr=B[0]*F/(tot/sg.sec||1),
     kg=B[1]*F/mean(sg.gates.map(g=>g[2])),kc=B[2]*F/mean(sg.crates.map(c=>c.hp));
   const o={...sg,rate:sg.rate.map(([tt,v])=>[tt,+(v*kr).toFixed(2)]),gates:sg.gates.map(([tt,c,hp])=>[tt,c,Math.round(hp*kg)]),crates:sg.crates.map(c=>({...c,hp:Math.max(1,Math.round(c.hp*kc))}))};
-  if(EK&&EB>0){o.rate=o.rate.map(([tt,v])=>[tt,+(v*(1+.35*EB)).toFixed(2)]);o.mix={...o.mix,toughMax:Math.min(.85,o.mix.toughMax+.25*EB),toughRamp:o.mix.toughRamp*(1-.4*EB)}} /* v2.20 endless troop correction: count + tough share first */
+  if(EK&&EB>0){o.rate=o.rate.map(([tt,v])=>[tt,+(v*(1+.35*EB)).toFixed(2)]);o.mix={...o.mix,toughMax:Math.min(.95,o.mix.toughMax+.25*EB+.2*ET),toughRamp:o.mix.toughRamp/(1+ET),boom:o.mix.boom/(1+ET)}} /* v2.25: mid-HP share grows and TNT shrinks with troops over the baseline */ /* v2.20 endless troop correction: count + tough share first */
   if(sg.boss){const b=sg.boss,K=BOSS_K[b.name]??b.hpK??1;o.boss={...b,hp:Math.round((s===10?CURVE.fin:CURVE.mid)*F*K),dmg:+(1.3*Math.sqrt(Wf)).toFixed(2)}}
   return o}
-function loadStage(id){SG=curveStage(STAGES[id]||STAGES['W01-S01']);if(Q.has('nogim'))SG={...SG,gim:null,dev:null};setRank(Q.has('rank')?+Q.get('rank'):RANK_OVR>=0?RANK_OVR:EK?rankNow():rankFor(+SG.id.slice(1,3)||1));TNTP=EK?.15:Math.min(.4,.15+.05*((SAVE.n||{})[SG.id]||0));stageQuests(); /* v2.20 test rank picker; early TNT grows with losses on this stage */ /* v2.15: rank comes from stars */RUN_SEC=SG.sec;BRUTES=SG.big;SURGES=SG.surges;CRATES=SG.crates;DROPS=SG.gates;
+function loadStage(id){SG=curveStage(STAGES[id]||STAGES['W01-S01']);if(Q.has('nogim'))SG={...SG,gim:null,dev:null};setRank(Q.has('rank')?+Q.get('rank'):RANK_OVR>=0?RANK_OVR:EK?rankNow():rankFor(+SG.id.slice(1,3)||1));TNTP=EK?.15/(1+ET):Math.min(.4,.15+.05*((SAVE.n||{})[SG.id]||0));stageQuests(); /* v2.20 test rank picker; early TNT grows with losses on this stage */ /* v2.15: rank comes from stars */RUN_SEC=SG.sec;BRUTES=SG.big;SURGES=SG.surges;CRATES=SG.crates;DROPS=SG.gates;
   CR=CRATES.map(c=>({...c,on:false,y:0,hpNow:0,hitT:0,sq:0}));setCast(new URLSearchParams(location.search).get('cast')||SG.set);
   const q=new URLSearchParams(location.search);rS=mulberry(+(q.get('sseed')||SG.seed));playSeed=+(q.get('pseed')||Math.floor(Math.random()*1e9));rP=mulberry(playSeed);
   // brick walls: same times, sizes and hp as the stage, but which lanes they block is shuffled every play (never the same lanes twice in a row)
@@ -2411,9 +2411,9 @@ let rzT=0;addEventListener('resize',()=>{if(mode==='play'&&Math.abs(ph.getBoundi
 })();
 
 /* ---- v2.20: medals, endless march, ad hooks (stub on the web, real ads come from the app shell as window.TBAds) ---- */
-var EK=0,EB=0,EHP=1,ERES=0,TNTP=.08,RANK_OVR=-1,ESTART=0;
+var EK=0,EB=0,ET=0,EHP=1,ERES=0,TNTP=.08,RANK_OVR=-1,ESTART=0;
 try{if(ALL)RANK_OVR=+(sessionStorage.getItem('tb_rk')??-1)}catch(e){}
-const EF0=+(Q.get('ef0')||1.2),EFS=+(Q.get('efs')||.02),EBASE=k=>+(Q.get('eb')||0)||Math.min(120,30+3*k);
+const EF0=+(Q.get('ef0')||1.2),EFS=+(Q.get('efs')||.04),EBASE=k=>+(Q.get('eb')||0)||Math.min(120,30+3*k);
 function ENT(){return Object.assign({noAds:Q.has('noads')||Q.has('premium')||Q.has('basic'),premium:Q.has('premium')},window.TB_ENT||{})}
 function fakeAd(kind){if(Q.has('noads'))return Promise.resolve(true);return new Promise(r=>{const d=document.createElement('div');d.className='fakead';d.innerHTML='TEST AD<small>'+kind+'</small>';ph.appendChild(d);setTimeout(()=>{d.remove();r(true)},1500)})}
 const ADSTUB={interstitial:()=>fakeAd('interstitial'),rewarded:()=>fakeAd('rewarded')};
@@ -2436,7 +2436,7 @@ const allCleared=()=>{for(let w=1;w<=8;w++)if(!worldDone(w))return false;return 
 const endlessOpen=()=>ALL||ENT().premium||(SAVE.m||0)>=100||allCleared();
 /* section k -> stage: blocks of 5 per world; lap 1 = S01-S05 (mid boss), lap 2 = S06-S10 (final boss), then loop */
 function eStage(k){const b=Math.floor((k-1)/5),w=b%8+1,h=Math.floor(b/8)%2,s=h*5+((k-1)%5)+1;return sid(w,s)}
-function eBoost(k,a){const o=a/EBASE(k);EB=Math.max(0,Math.min(1,(o-1.3)/1.2));EHP=1+.25*Math.max(0,Math.min(1,(EB-.5)/.5))}
+function eBoost(k,a){const o=a/EBASE(k);ET=Math.max(0,Math.min(4,o-1));EB=Math.max(0,Math.min(1,(o-1.3)/1.2));EHP=1+.25*Math.max(0,Math.min(1,(EB-.5)/.5))}
 function startEndless(){EK=1;EB=0;EHP=1;ERES=0;ESTART=Date.now();start(eStage(1));banner(tr('seg',{n:1}),'#ffd23f')}
 function endlessNext(){const keep={army,peak,gun,ammo,shots,rate,pow,score,pops,bestCombo,crates,items:items.slice()};
   EK++;eBoost(EK,keep.army);start(eStage(EK));
