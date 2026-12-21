@@ -2099,9 +2099,9 @@ function draw(){
   for(const c of CR)if(c.on)drawCrate(c); // crates over the swarm so labels stay readable
   for(const c of CR)if(c.on&&c.pair&&c.pick==='squad'){const o=CR.find(q=>q!==c&&q.pair===c.pair&&q.on);if(o){const mx=(c.x+o.x)/2,my=(c.y+o.y)/2;ctx.font='900 16px Sora,system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#2a1d1a';ctx.strokeText('OR',mx,my+12);ctx.fillStyle='#fff';ctx.fillText('OR',mx,my+12)}}
   const ri=rocketImg();ctx.lineCap='round';
-  for(const pass of [0,1]){ctx.beginPath();for(let k=0;k<BN;k++)if(bon[k]&&!bty[k]){ctx.moveTo(bx[k],by[k]);ctx.lineTo(bx[k]-bvx[k]*.038,by[k]-bvy[k]*.038)}
-    ctx.strokeStyle=pass?'#fff6b0':'rgba(150,60,10,.6)';ctx.lineWidth=pass?2.6:5.5;ctx.stroke()}
-  ctx.fillStyle='#fff';ctx.beginPath();for(let k=0;k<BN;k++)if(bon[k]&&!bty[k]){ctx.moveTo(bx[k]+2,by[k]);ctx.arc(bx[k],by[k],2,0,6.283)}ctx.fill();
+  for(const pass of [0,1]){ctx.beginPath();for(let k=0;k<BN;k++)if(bon[k]&&!bty[k]){ctx.moveTo(bx[k],by[k]);const tl=GOLDK?.024:.038;ctx.lineTo(bx[k]-bvx[k]*tl,by[k]-bvy[k]*tl)}
+    ctx.strokeStyle=GOLDK?(pass?'#ffd23f':'rgba(200,40,58,.9)'):(pass?'#fff6b0':'rgba(150,60,10,.6)');ctx.lineWidth=GOLDK?(pass?3.2:7):(pass?2.6:5.5);ctx.stroke()}
+  {const gr=GOLDK?3.4:2;ctx.fillStyle=GOLDK?'#ffe066':'#fff';ctx.beginPath();for(let k=0;k<BN;k++)if(bon[k]&&!bty[k]){ctx.moveTo(bx[k]+gr,by[k]);ctx.arc(bx[k],by[k],gr,0,6.283)}ctx.fill();if(GOLDK){ctx.strokeStyle='#7a1420';ctx.lineWidth=1.2;ctx.stroke()}}
   for(let k=0;k<BN;k++)if(bon[k]&&bty[k])ctx.drawImage(ri,bx[k]-7,by[k]-14,14,28);
   const n=Math.min(MAXS,army),bob=t*12;
   if(n>1){const order=ORDER[n]||(ORDER[n]=[...Array(n).keys()].slice(1).sort((a,b)=>oy[a]-oy[b]));
