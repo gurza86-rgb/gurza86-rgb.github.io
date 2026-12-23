@@ -2138,7 +2138,7 @@ function frame(now){
 function stats(){const f=frames.slice(5);if(!f.length)return{avg:0,low1:0};const avg=1000*f.length/f.reduce((a,b)=>a+b,0);const s=[...f].sort((a,b)=>b-a),k=Math.max(1,Math.floor(s.length*.01));return{avg,low1:1000/(s.slice(0,k).reduce((a,b)=>a+b,0)/k)}}
 function finish(){
   if(EK&&army>0){endlessNext();return} /* v2.20 endless: next section, no result screen, no ads */
-  mode='result';const st=stats(),win=army>0;ERES=EK;SAVE.p=(SAVE.p||0)+1;if(!EK&&/^W0/.test(SG.id)){SAVE.n=SAVE.n||{};SAVE.n[SG.id]=(SAVE.n[SG.id]||0)+1}const firstClr=win&&!EK&&/^W0[1-8]-S/.test(SG.id)&&!SAVE.c[SG.id];SAVE.f=SAVE.f||{};if(/^W0/.test(SG.id)&&!EK){if(win)delete SAVE.f[SG.id];else SAVE.f[SG.id]=(SAVE.f[SG.id]||0)+1}$('quest').hidden=true;
+  mode='result';const st=stats(),win=army>0;ERES=EK;SAVE.p=(SAVE.p||0)+1;if(!EK&&/^W0/.test(SG.id)){SAVE.n=SAVE.n||{};SAVE.n[SG.id]=(SAVE.n[SG.id]||0)+1;SAVE.fl=SAVE.fl||{};SAVE.fl[SG.id]=win?0:Math.min(5,(SAVE.fl[SG.id]||0)+1)}const firstClr=win&&!EK&&/^W0[1-8]-S/.test(SG.id)&&!SAVE.c[SG.id];SAVE.f=SAVE.f||{};if(/^W0/.test(SG.id)&&!EK){if(win)delete SAVE.f[SG.id];else SAVE.f[SG.id]=(SAVE.f[SG.id]||0)+1}$('quest').hidden=true;
   JUICE.sfx(win?'win':'lose');if(win)JUICE.burst(W/2,H*.35,{n:50,colors:['#ffd23f','#ff4fd8','#7ef9ff','#7be05a'],speed:420,life:1.1,size:8,shape:'star',gravity:350});
   $('resT').textContent=STAGE.boss?(win?(STAGE.boss==='final'?tr('worldClear'):tr('bossWin')):tr('lose')):win?tr('win'):tr('lose');
   $('resS').innerHTML=`${tr('r_time')}<b>${Math.min(t,99).toFixed(1)}s</b><br>${tr('r_pops')}<b>${pops}</b><br>${tr('r_crates')}<b>${crates}/${CR.length}</b><br>${tr('r_peak')}<b>${peak}</b><br>${tr('r_weapon')}<b>${gunName(gun)} · ${ammoName(ammo)} ×${shots}</b><br>${tr('r_quests')}<b>${questI}/${QUESTS.length}</b><br>${tr('r_combo')}<b>x${bestCombo}</b><br>${tr('r_score')}<b>${score}</b>${RANK.n>0?`<br>${tr('r_rank')}<b>${tr('r_troops',{n:rankSaved})}</b>`:''}<br>Avg fps<b>${st.avg.toFixed(0)}</b><br>1% low fps<b>${st.low1.toFixed(0)}</b>`;
@@ -2173,7 +2173,7 @@ function curveStage(sg){if(Q.has('nocurve'))return sg;const{s,Wf,F}=curveF(sg.id
   if(EK&&o.mix){const R=Math.floor((EK-1)/3);if(R){o.rate=o.rate.map(([tt,v])=>[tt,+(v*Math.min(1.6,1+.15*R)).toFixed(2)]);o.mix={...o.mix,toughMax:Math.min(.95,o.mix.toughMax+.08*R),boom:o.mix.boom/(1+.3*R)}}} /* v2.27: each upgrade reset adds enemies */ /* v2.25: mid-HP share grows and TNT shrinks with troops over the baseline */ /* v2.20 endless troop correction: count + tough share first */
   if(sg.boss){const b=sg.boss,K=BOSS_K[b.name]??b.hpK??1;o.boss={...b,hp:Math.round((s===10?CURVE.fin:CURVE.mid)*F*K),dmg:+(1.3*Math.sqrt(Wf)).toFixed(2)}}
   return o}
-function loadStage(id){if(!EK){EHP=1;EB=0;ET=0} /* v2.34: campaign never keeps the endless toughness */SG=curveStage(STAGES[id]||STAGES['W01-S01']);if(Q.has('nogim'))SG={...SG,gim:null,dev:null};{const z=EASE_S[SG.id];if(!EK&&z)SG={...SG,...(z.gim?{gim:z.gim}:{}),...(z.dev?{dev:z.dev}:{}),surges:z.sv,rate:SG.rate.map(([tt,v])=>[tt,tt<12?+(v*z.er).toFixed(2):v])}} /* v2.36 spike stages eased */setRank(Q.has('rank')?+Q.get('rank'):RANK_OVR>=0?RANK_OVR:EK?rankNow():rankFor(+SG.id.slice(1,3)||1));TNTP=EK?.15/(1+ET)/(1+.3*Math.floor((EK-1)/3)):Math.min(.4,.15+.05*((SAVE.n||{})[SG.id]||0));stageQuests(); /* v2.20 test rank picker; early TNT grows with losses on this stage */ /* v2.15: rank comes from stars */RUN_SEC=SG.sec;BRUTES=SG.big;SURGES=SG.surges;CRATES=SG.crates;DROPS=SG.gates;
+function loadStage(id){if(!EK){EHP=1;EB=0;ET=0} /* v2.34: campaign never keeps the endless toughness */SG=curveStage(STAGES[id]||STAGES['W01-S01']);if(Q.has('nogim'))SG={...SG,gim:null,dev:null};{const z=EASE_S[SG.id];if(!EK&&z)SG={...SG,...(z.gim?{gim:z.gim}:{}),...(z.dev?{dev:z.dev}:{}),surges:z.sv,rate:SG.rate.map(([tt,v])=>[tt,tt<12?+(v*z.er).toFixed(2):v])}} /* v2.36 spike stages eased */setRank(Q.has('rank')?+Q.get('rank'):RANK_OVR>=0?RANK_OVR:EK?rankNow():rankFor(+SG.id.slice(1,3)||1));TNTP=EK?.15/(1+ET)/(1+.3*Math.floor((EK-1)/3)):.15*TNTF();if(!EK){const f=TNTF();SG={...SG,rate:SG.rate.map(([a,v])=>[a,+(v*1.1).toFixed(2)]),...(SG.mix?{mix:{...SG.mix,boom:Math.min(1,SG.mix.boom*f)}}:{})}} /* v2.39: campaign +10% flow; TNT x0.85 rising +0.07 per fail to x1.2 */stageQuests(); /* v2.20 test rank picker; early TNT grows with losses on this stage */ /* v2.15: rank comes from stars */RUN_SEC=SG.sec;BRUTES=SG.big;SURGES=SG.surges;CRATES=SG.crates;DROPS=SG.gates;
   CR=CRATES.map(c=>({...c,on:false,y:0,hpNow:0,hitT:0,sq:0}));setCast(new URLSearchParams(location.search).get('cast')||SG.set);
   const q=new URLSearchParams(location.search);rS=mulberry(+(q.get('sseed')||SG.seed));playSeed=+(q.get('pseed')||Math.floor(Math.random()*1e9));rP=mulberry(playSeed);
   // brick walls: same times, sizes and hp as the stage, but which lanes they block is shuffled every play (never the same lanes twice in a row)
@@ -2481,8 +2481,9 @@ window.TB_onEnt=()=>{goldSync();if($('mapv')&&!$('mapv').hidden&&$('mapv').datas
 
 
 
+function TNTF(){return Math.min(1.2,.85+.07*((SAVE.fl||{})[SG.id]||0))}
 /* ---- v2.27 endless front-line cap + upgrade reset ---- */
-var TBV='v2.38';
+var TBV='v2.39';
 var EASE_S={'W03-S06':{gim:{k:'thief',share:.07},dev:{k:'spin',n:1},er:.7,sv:[{at:12.5,rows:4},{at:22.5,rows:7}]},
  'W03-S08':{gim:[{k:'thief',share:.06},{k:'dash',share:.15,from:4}],er:.8,sv:[{at:11.5,rows:4},{at:21.5,rows:7}]},
  'W07-S06':{er:.7,sv:[{at:12.5,rows:5},{at:22.5,rows:8}]}};var FR=0,PA=0;
