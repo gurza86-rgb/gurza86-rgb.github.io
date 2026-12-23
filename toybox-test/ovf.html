@@ -2485,8 +2485,8 @@ window.__ovf=function(){const R=[];ph.style.width='390px';const OV=['start','res
 for(const l of LANGS){LANG=l;applyLang();try{openShop()}catch(e){}
  for(const o of OV){OV.forEach(x=>{const e=$(x);if(e)e.hidden=x!==o});const root=$(o);if(!root)continue;
   root.querySelectorAll('button,.btn,h1,.shrow b,.shrow small,select,span').forEach(e=>{if(!e.offsetParent&&o!=='panel')return;const cs=getComputedStyle(e),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.2,
-   ov=e.scrollWidth>e.clientWidth+1,lines=Math.round(e.getBoundingClientRect().height/lh),r=e.getBoundingClientRect(),pr=root.getBoundingClientRect(),out=r.right>pr.right+1||r.left<pr.left-1;
-   if(ov||out||(e.tagName==='BUTTON'&&lines>1))R.push(l+' '+o+' '+(e.id||e.dataset.t||e.tagName)+' w'+Math.round(r.width)+' sw'+e.scrollWidth+' L'+lines+(out?' OUT':'')+' :'+e.textContent.trim().slice(0,40))})}}
+   ov=e.scrollWidth>e.clientWidth+1,lines=(()=>{const rg=document.createRange();rg.selectNodeContents(e);const t=new Set();for(const q of rg.getClientRects())if(q.width>1)t.add(Math.round(q.top/4));return t.size})(),r=e.getBoundingClientRect(),pr=root.getBoundingClientRect(),out=r.right>pr.right+1||r.left<pr.left-1;
+   if(ov||out||lines>1)R.push(l+' '+o+' '+(e.id||e.dataset.t||e.tagName)+' w'+Math.round(r.width)+' sw'+e.scrollWidth+' L'+lines+(out?' OUT':'')+' :'+e.textContent.trim().slice(0,40))})}}
  OV.forEach(x=>{const e=$(x);if(e)e.hidden=x!=='start'});const p=document.createElement('pre');p.id='ovfout';p.style.cssText='position:fixed;left:0;top:0;z-index:99999;background:#fff;font:11px monospace;white-space:pre-wrap;max-width:100vw';p.textContent='OVF '+R.length+'\n'+R.join('\n')+'\nEND';document.body.appendChild(p)};
 setTimeout(()=>window.__ovf(),2500);
 /* ---- v2.27 endless front-line cap + upgrade reset ---- */
