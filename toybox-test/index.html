@@ -2219,7 +2219,7 @@ function rankNow(){let n=0;for(let v=1;v<=8;v++)if(worldStars(v)>=RANK_NEED)n++;
 function nextRank(){for(let v=1;v<=8;v++){const n=worldStars(v);if(n<RANK_NEED)return{w:v,n}}return null}
 const worldAvg=w=>{let t=0;for(let s=1;s<=10;s++)t+=starsOf(sid(w,s));return Math.floor(t/10*2)/2};
 const totalStars=()=>{let t=0;for(let w=1;w<=8;w++)for(let s=1;s<=10;s++)t+=starsOf(sid(w,s));return t};
-function targetScore(id){const sg=STAGES[id];if(!sg)return 1000;const{F}=curveF(id,sg.type),B=CURVE[sg.type]||CURVE.basic,sec=sg.boss?Math.min(sg.sec||30,sg.boss.at):(sg.sec||30),k=B[0]*F*sec+(sg.boss?0:(sg.surges||[]).reduce((a,x)=>a+x.rows*12,0)*.85),bg=(sg.boss?0:(sg.big||[]).length);return Math.max(500,Math.round((k*SF+bg*300)/100)*100)} /* v2.22: normal clear about 3 stars, strong combos 5 (was base x210, out of reach) */
+function targetScore(id){const sg=STAGES[id];if(!sg)return 1000;const{F}=curveF(id,sg.type),B=CURVE[sg.type]||CURVE.basic,sec=sg.boss?Math.min(sg.sec||30,sg.boss.at):(sg.sec||30),k=B[0]*F*sec+(sg.boss?0:(sg.surges||[]).reduce((a,x)=>a+x.rows*12,0)*.85),bg=(sg.boss?0:(sg.big||[]).length);return Math.max(500,Math.round((k*SF+bg*300)*2.2/100)*100)} /* v2.38: x2.2, kills mostly score at combo x10 */ /* v2.22: normal clear about 3 stars, strong combos 5 (was base x210, out of reach) */
 function starsFor(id,sc){const r=sc/targetScore(id);return r>=1?5:r>=.8?4:r>=.6?3:r>=.4?2:r>=.2?1:0}
 function recordRun(id,win,sc){if(!win||!/^W0[1-8]-S(0[1-9]|10)$/.test(id))return -1;const n=starsFor(id,sc);SAVE.c[id]=1;SAVE.s[id]=Math.max(SAVE.s[id]||0,n);saveProg();return n}
 
@@ -2482,7 +2482,7 @@ window.TB_onEnt=()=>{goldSync();if($('mapv')&&!$('mapv').hidden&&$('mapv').datas
 
 
 /* ---- v2.27 endless front-line cap + upgrade reset ---- */
-var TBV='v2.37';
+var TBV='v2.38';
 var EASE_S={'W03-S06':{gim:{k:'thief',share:.07},dev:{k:'spin',n:1},er:.7,sv:[{at:12.5,rows:4},{at:22.5,rows:7}]},
  'W03-S08':{gim:[{k:'thief',share:.06},{k:'dash',share:.15,from:4}],er:.8,sv:[{at:11.5,rows:4},{at:21.5,rows:7}]},
  'W07-S06':{er:.7,sv:[{at:12.5,rows:5},{at:22.5,rows:8}]}};var FR=0,PA=0;
