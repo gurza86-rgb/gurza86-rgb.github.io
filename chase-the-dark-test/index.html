@@ -120,15 +120,15 @@
 
   .hud-top-right { position: absolute; top: 2.2%; right: 2%; display: flex; align-items: center; gap: 7px; opacity: 0.9; }
   .escape-card {
-    height: var(--icon-size); min-width: calc(var(--icon-size) * 2.1);
+    min-height: var(--icon-size); min-width: calc(var(--icon-size) * 2.1); box-sizing: border-box; gap: 2px;
     background: rgba(16,15,29,0.94); border: 1.5px solid rgba(212,175,55,0.55); border-radius: 12px;
-    padding: 0 11px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 4px 11px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     box-shadow: 0 4px 14px rgba(0,0,0,0.6);
   }
   .escape-card.portal { border-color: #4ade80; }
   .escape-title { color: #f3c623; font-size: max(10px, calc(var(--icon-size) * 0.19)); font-weight: 800; letter-spacing: 0.9px; line-height: 1; white-space: nowrap; }
   .escape-card.portal .escape-title { color: #4ade80; }
-  .escape-timer { color: #fff; font-size: max(15px, calc(var(--icon-size) * 0.36)); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; margin-bottom: 2px; white-space: nowrap; }
+  .escape-timer { color: #fff; font-size: max(15px, calc(var(--icon-size) * 0.36)); font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; margin: 0; white-space: nowrap; }
   .escape-track { width: calc(var(--icon-size) * 1.65); height: 3px; background: rgba(255,255,255,0.16); border-radius: 999px; position: relative; overflow: hidden; }
   .escape-indicator { position: absolute; top: 0; left: 0; height: 100%; width: 8px; border-radius: 999px; background: #fde047; box-shadow: 0 0 6px #facc15; }
   .hud-btn {
@@ -361,7 +361,7 @@
       <svg id="map-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="map-top">
         <button id="map-back" class="map-btn hidden" data-t="mapBack">← 전체 지도</button>
-        <div id="map-title" class="map-title">CHASE THE DARK<small>v3.7</small></div>
+        <div id="map-title" class="map-title">CHASE THE DARK<small>v3.8</small></div>
         <span id="map-avg" class="map-chip hidden">★ 0</span>
         <span id="map-gems" class="map-chip">💎 0</span>
         <button id="daily-btn" class="map-btn" data-t="daily">⚡ 일일 도전</button>
@@ -383,7 +383,7 @@
 
     <div id="menu-ov" class="overlay hidden">
       <button id="shop-close" class="map-btn shop-close" data-t="toMap">← 지도로</button>
-      <div class="badge">v3.7 · <span data-t="shopT">강화·설정</span></div>
+      <div class="badge">v3.8 · <span data-t="shopT">강화·설정</span></div>
       <h1>CHASE THE DARK</h1><div class="subtitle" data-t="subTitle">어둠의 추격</div>
       <p class="sub" data-t="sub">어둠의 그림자가 쫓아와요. 몬스터를 함정으로 유인하고, 손전등으로 톱날을 끄고, 탈출 포털까지 달리세요.</p>
       <div class="legend">
@@ -1530,7 +1530,7 @@
     $('map-avg').classList.toggle('hidden', w < 0);
     $('map-avg').textContent = LT('avg', { a: fmtAvg(avg) }) + (w >= 0 ? ' · ' + (promoted(w) ? LT('promoDone', { n: worldStars(w) }) : LT('promoStar', { n: worldStars(w) })) : '');
     const wb = $('ward-btn'); if (wb) wb.classList.toggle('dot', !!save.wardNew);
-    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v3.7</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
+    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v3.8</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
     const n = w < 0 ? nextStage() : nextInWorld(w);
     const pb = $('play-btn');
     pb.classList.toggle('hidden', !n);
