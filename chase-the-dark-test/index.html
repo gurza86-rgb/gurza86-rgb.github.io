@@ -362,7 +362,7 @@
       <svg id="map-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="map-top">
         <button id="map-back" class="map-btn hidden" data-t="mapBack">← 전체 지도</button>
-        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.1</small></div>
+        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.2</small></div>
         <span id="map-avg" class="map-chip hidden">★ 0</span>
         <span id="map-gems" class="map-chip">💎 0</span>
         <button id="daily-btn" class="map-btn" data-t="daily">⚡ 일일 도전</button>
@@ -384,7 +384,7 @@
 
     <div id="menu-ov" class="overlay hidden">
       <button id="shop-close" class="map-btn shop-close" data-t="toMap">← 지도로</button>
-      <div class="badge">v4.1 · <span data-t="shopT">강화·설정</span></div>
+      <div class="badge">v4.2 · <span data-t="shopT">강화·설정</span></div>
       <h1>CHASE THE DARK</h1><div class="subtitle" data-t="subTitle">어둠의 추격</div>
       <p class="sub" data-t="sub">어둠의 그림자가 쫓아와요. 몬스터를 함정으로 유인하고, 손전등으로 톱날을 끄고, 탈출 포털까지 달리세요.</p>
       <div class="legend">
@@ -497,6 +497,7 @@
   Object.assign(TT, {"parry":["Parry","반격","パリィ","反击","反擊","Parieren","Parade","Contraataque","Парирование","Defesa","Tangkis"],"on":["On","켬","オン","开","開","An","Oui","Sí","Вкл","Lig.","Nyala"],"off":["Off","끔","オフ","关","關","Aus","Non","No","Выкл","Desl.","Mati"],"ftParry":["PARRY!","반격!","パリィ！","反击！","反擊！","PARIERT!","PARADE !","¡CONTRA!","ПАРИРОВАНО!","DEFESA!","TANGKIS!"],"parryHint":["Tap the light pulse as a dasher lunges to throw it back","돌진 몬스터가 달려들 때 빛 파동을 누르면 되받아쳐요","突進してくる瞬間に光の波動で弾き返す","冲刺怪扑来时按光波可反弹回去","衝刺怪撲來時按光波可反彈回去","Lichtpuls beim Ansprung: Angreifer zurückwerfen","Onde au moment du bond : renvoie l’ennemi","Pulso justo al lanzarse: lo devuelves","Вспышка в момент рывка — отбросит врага","Pulso na hora do bote: devolve o inimigo","Pulsa saat diterjang: lempar balik"],"tapPulse":["Tap the screen for a light pulse · Knock monsters into traps and the dark","화면을 짧게 탭하면 빛 파동 · 몬스터를 함정과 어둠으로 날려요","画面タップで光の波動・モンスターを罠と闇へ吹き飛ばせ","轻点屏幕发出光波 · 把怪物打进陷阱和黑暗","輕點螢幕發出光波 · 把怪物打進陷阱和黑暗","Kurz tippen = Lichtpuls · Monster in Fallen und Dunkelheit schleudern","Toucher = onde · Projette les monstres dans les pièges et l’ombre","Toca = pulso · Lanza monstruos a trampas y oscuridad","Тап — вспышка · Отбрасывай монстров в ловушки и тьму","Toque = pulso · Jogue monstros em armadilhas e na escuridão","Ketuk = pulsa · Lempar monster ke jebakan dan gelap"]});
   Object.assign(TT, {"padTap":["Tap = light pulse","탭 = 빛 파동","タップ＝光の波動","轻点 = 光波","輕點 = 光波","Tippen = Lichtpuls","Toucher = onde","Toca = pulso","Тап = вспышка","Toque = pulso","Ketuk = pulsa"]});
   Object.assign(TT, {"gemCharge":["Gems charge the light pulse ⚡ · Tap to knock monsters into traps and the dark","보석을 모으면 빛 파동이 충전돼요 ⚡ · 탭해서 몬스터를 함정과 어둠으로 날려요","宝石を集めると光の波動がチャージ ⚡・タップでモンスターを罠と闇へ","收集宝石为光波充能 ⚡ · 点击把怪物打进陷阱和黑暗","收集寶石為光波充能 ⚡ · 點擊把怪物打進陷阱和黑暗","Edelsteine laden den Lichtpuls ⚡ · Tippen schleudert Monster in Fallen und Dunkelheit","Les gemmes chargent l’onde ⚡ · Touche pour projeter les monstres dans les pièges et l’ombre","Las gemas cargan el pulso ⚡ · Toca para lanzar monstruos a trampas y oscuridad","Самоцветы заряжают вспышку ⚡ · Тап — отбрось монстров в ловушки и тьму","Gemas carregam o pulso ⚡ · Toque para jogar monstros em armadilhas e na escuridão","Permata mengisi pulsa cahaya ⚡ · Ketuk untuk melempar monster ke jebakan dan gelap"]});
+  Object.assign(TT, {"adNoLoad":["Couldn't load the ad. Please try again later.","광고를 불러올 수 없어요. 잠시 후 다시 해 주세요.","広告を読み込めませんでした。しばらくしてからもう一度どうぞ。","无法加载广告，请稍后再试。","無法載入廣告，請稍後再試。","Werbung konnte nicht geladen werden. Bitte später erneut versuchen.","Impossible de charger la pub. Réessaie plus tard.","No se pudo cargar el anuncio. Inténtalo más tarde.","Не удалось загрузить рекламу. Попробуй позже.","Não foi possível carregar o anúncio. Tente mais tarde.","Iklan tidak dapat dimuat. Coba lagi nanti."]});
   const I18N = {};
   LANGS.forEach(([c], i) => { const o = I18N[c] = {}; for (const k in TT) o[k] = TT[k][i]; o.shopT = o.shop.replace(/^\S+\s*/, ''); });
   for (const k in I18N.fr) I18N.fr[k] = I18N.fr[k].replace(/ ([!?:;»])/g, '\u202f$1');
@@ -1268,7 +1269,7 @@
       muted: !!o.muted, migrated: !!o.migrated,
       cos: { o: Math.round(num(o.cos && o.cos.o, 0, 0, 11)), l: Math.round(num(o.cos && o.cos.l, 0, 0, 12)) }, // v3.0 꾸미기 (v3.1 Premium 4세트)
       endl: { seg: Math.floor(num(o.endl && o.endl.seg, 0, 0)), score: Math.floor(num(o.endl && o.endl.score, 0, 0)) }, // v3.2 무한 모드 최고 기록
-      own: { premium: !!(o.own && o.own.premium), basic: !!(o.own && o.own.basic) }, adRuns: Math.floor(num(o.adRuns, 0, 0)), // v3.1 결제·광고
+      own: { premium: !!(o.own && o.own.premium), basic: !!(o.own && o.own.basic) }, adRuns: Math.floor(num(o.adRuns, 0, 0)), adFail: (o.adFail && typeof o.adFail.d === 'string') ? { d: o.adFail.d, n: Math.floor(num(o.adFail.n, 0, 0)) } : { d: '', n: 0 }, // v3.1 결제·광고
       promo: Array.from({ length: 8 }, (_, w) => !!(o.promo && o.promo[w])), wardNew: !!o.wardNew,
       lang: typeof o.lang === 'string' && I18N[o.lang] ? o.lang : '', // v2.0 '' = 기기 언어 자동
       // v1.9 스테이지 기록: 월드 8개 × 스테이지 10개, -1 = 아직 못 깸, 0~5 = 깬 별 개수
@@ -1346,6 +1347,8 @@
   const SIM_OWN = (/own=(premium|basic)/.exec(QS) || [])[1] || ''; // v3.1 웹 시험판: ?own=premium 또는 ?own=basic
   const PREM = () => !!(save.own.premium || SIM_OWN === 'premium');
   const NOADS = () => PREM() || !!(save.own.basic || SIM_OWN === 'basic');
+  // v4.2 보상 광고가 안 떠서 그냥 주는 건 하루 3번까지 (기기 날짜 기준, 다음 날 초기화)
+  function rwFailOk() { const k = todayKey(); if (!save.adFail || save.adFail.d !== k) save.adFail = { d: k, n: 0 }; if (save.adFail.n >= 3) return false; save.adFail.n++; syncSave(); return true; }
   if (typeof window !== 'undefined') window.CTD_noAds = NOADS;
   const OPEN_ALL = !(typeof window !== 'undefined' && window.CTD_RELEASE) && !/locked=1/.test((location.search || '') + (location.hash || '')); // v2.2 프로토타입: 8개 월드·80스테이지 전부 열림
   const MAP_ALL = /map=all/.test((location.search || '') + (location.hash || '')); // 미리보기: 전부 열고 색칠(저장 안 함)
@@ -1546,7 +1549,7 @@
     $('map-avg').classList.toggle('hidden', w < 0);
     $('map-avg').textContent = LT('avg', { a: fmtAvg(avg) }) + (w >= 0 ? ' · ' + (promoted(w) ? LT('promoDone', { n: worldStars(w) }) : LT('promoStar', { n: worldStars(w) })) : '');
     const wb = $('ward-btn'); if (wb) wb.classList.toggle('dot', !!save.wardNew);
-    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.1</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
+    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.2</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
     const n = w < 0 ? nextStage() : nextInWorld(w);
     const pb = $('play-btn');
     pb.classList.toggle('hidden', !n);
@@ -4731,7 +4734,7 @@
     adRewarded().then(r => {
       rvBusy = false; if (mode !== 'revive') return;
       if (r === 'rewarded') { G.rw = true; markAd(); doRevive(); }
-      else if (r === 'unavailable') doRevive(); // 광고를 못 불러오면 그냥 이어해요 (Grovehop 기준)
+      else if (r === 'unavailable') { G.rw = true; if (rwFailOk()) doRevive(); else { const m = $('rv-msg'); m.textContent = LT('adNoLoad'); m.classList.remove('hidden'); } } // 광고를 못 불러오면 하루 3번까지 그냥 이어해요
       else { G.rw = true; const m = $('rv-msg'); m.textContent = LT('adSkip'); m.classList.remove('hidden'); }
     });
   };
@@ -4743,7 +4746,7 @@
     adRewarded().then(r => {
       G.dblBusy = false; if (mode !== 'end' || G.dbl) return;
       if (r === 'rewarded') { G.rw = true; markAd(); giveDbl(); }
-      else if (r === 'unavailable') { G.rw = true; giveDbl(); } // 광고가 안 뜨면 그냥 줘요
+      else if (r === 'unavailable') { G.rw = true; if (rwFailOk()) giveDbl(); else { const m = $('ad-msg'); m.textContent = LT('adNoLoad'); m.classList.remove('hidden'); } } // 광고가 안 뜨면 하루 3번까지 그냥 줘요
       else { G.rw = true; const m = $('ad-msg'); m.textContent = LT('adSkip'); m.classList.remove('hidden'); }
     });
   };
