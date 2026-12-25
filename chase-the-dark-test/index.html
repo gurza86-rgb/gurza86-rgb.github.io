@@ -362,7 +362,7 @@
       <svg id="map-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="map-top">
         <button id="map-back" class="map-btn hidden" data-t="mapBack">← 전체 지도</button>
-        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.0</small></div>
+        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.1</small></div>
         <span id="map-avg" class="map-chip hidden">★ 0</span>
         <span id="map-gems" class="map-chip">💎 0</span>
         <button id="daily-btn" class="map-btn" data-t="daily">⚡ 일일 도전</button>
@@ -384,7 +384,7 @@
 
     <div id="menu-ov" class="overlay hidden">
       <button id="shop-close" class="map-btn shop-close" data-t="toMap">← 지도로</button>
-      <div class="badge">v4.0 · <span data-t="shopT">강화·설정</span></div>
+      <div class="badge">v4.1 · <span data-t="shopT">강화·설정</span></div>
       <h1>CHASE THE DARK</h1><div class="subtitle" data-t="subTitle">어둠의 추격</div>
       <p class="sub" data-t="sub">어둠의 그림자가 쫓아와요. 몬스터를 함정으로 유인하고, 손전등으로 톱날을 끄고, 탈출 포털까지 달리세요.</p>
       <div class="legend">
@@ -559,11 +559,11 @@
   const ctx = canvas.getContext('2d');
 
   // ===== 화면: v0.4.2의 16:9 고정 + 클로즈업 줌 =====
-  const W = 960, H = 720; // v3.9 세로 화면용 4:3 (보이는 앞쪽 거리는 줄고, 주인공을 왼쪽 26%에 둬 앞을 더 봐요)
+  let W = 960; const H = 720; // v3.9 세로 화면용 4:3 (보이는 앞쪽 거리는 줄고, 주인공을 왼쪽 26%에 둬 앞을 더 봐요)
   const Z = 1.38;            // VIEW_ZOOM (v1.4: 바닥 위아래가 화면에 딱 맞게. 대신 주인공·보석·적 그림을 키움)
-  const VW = W / Z;          // 보이는 월드 폭 (~928)
+  let VW = W / Z;          // 보이는 월드 폭 (~928)
   const VH = H / Z;          // 보이는 월드 높이 (~522): 26~548을 고정으로 보여줘요
-  const CAM_L = 0.26;        // 주인공을 화면 왼쪽 32%에
+  let CAM_L = 0.26;        // 주인공을 화면 왼쪽 32%에
   const CAM_Y = 26;          // v1.4: 위아래로 흔들리지 않고 바닥 전체가 늘 보여요
   const GEM_K = 1.16, MON_K = 1.23; // v1.4: 보석 그림 16%, 적 그림 23%(판정 10% 별도) 크게
   // ===== 월드: v0.6 플레이 공간 =====
@@ -763,7 +763,7 @@
     let bw = vw, bh = vw * 3 / 4, mt = 0;
     const BCL = typeof document !== 'undefined' && document.body && document.body.classList; if (BCL) BCL.remove('portrait');
     if (PADS && vh > vw * 1.15) { // v3.9 세로 폰: 게임은 위, 이동·조준 패드는 아래 한 손 거리
-      bw = vw; bh = vw * 3 / 4; if (bh > vh * 0.6) { bh = vh * 0.6; bw = bh * 4 / 3; }
+      bw = vw; bh = Math.min(vh * 0.6, Math.max(vw * 3 / 4, vh - 300)); // v4.1 게임 화면을 크게 (세로의 60%까지)
       mt = 6; const padTop = SA.t + mt + bh;
       layoutPads(vw / 2, Math.max(120, SA.t + vh - padTop), padTop, true);
       if (BCL) BCL.add('portrait');
@@ -783,6 +783,13 @@
         layoutPads((vw - bw) / 2, vh, SA.t, false);
       }
     } else if (bh > vh) { bh = vh; bw = vh * 4 / 3; }
+    { // v4.1 보이는 폭은 화면 비율을 따라가요 (세로 폰: 좁고 크게). 높이(바닥 전체)는 그대로
+      const pt = !!(BCL && BCL.contains('portrait'));
+      W = Math.max(480, Math.min(1280, Math.round(H * bw / Math.max(1, bh))));
+      const fw = typeof location !== 'undefined' && location.hash === '#test' && /[?&]pw=(\d+)/.exec(location.search || ''); if (fw) W = +fw[1];
+      VW = W / Z; CAM_L = W < 800 ? 0.24 : 0.26;
+      stageWrapper.style.maxWidth = stageWrapper.style.maxHeight = pt ? 'none' : ''; stageWrapper.style.aspectRatio = pt ? 'auto' : '';
+    }
     stageWrapper.style.width = `${Math.floor(bw)}px`;
     stageWrapper.style.height = `${Math.floor(bh)}px`;
     stageWrapper.style.marginTop = mt ? `${Math.floor(mt)}px` : '';
@@ -1539,7 +1546,7 @@
     $('map-avg').classList.toggle('hidden', w < 0);
     $('map-avg').textContent = LT('avg', { a: fmtAvg(avg) }) + (w >= 0 ? ' · ' + (promoted(w) ? LT('promoDone', { n: worldStars(w) }) : LT('promoStar', { n: worldStars(w) })) : '');
     const wb = $('ward-btn'); if (wb) wb.classList.toggle('dot', !!save.wardNew);
-    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.0</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
+    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.1</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
     const n = w < 0 ? nextStage() : nextInWorld(w);
     const pb = $('play-btn');
     pb.classList.toggle('hidden', !n);
