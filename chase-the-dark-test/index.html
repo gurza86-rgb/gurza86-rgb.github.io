@@ -20,8 +20,8 @@
   }
   #stage-wrapper {
     position: relative; width: 100%; height: 100%;
-    max-width: calc(100dvh * (16 / 9)); max-height: calc(100vw * (9 / 16));
-    aspect-ratio: 16 / 9; background: #170f26; overflow: hidden; container-type: size;
+    max-width: calc(100dvh * (4 / 3)); max-height: calc(100vw * (3 / 4));
+    aspect-ratio: 4 / 3; background: #170f26; overflow: hidden; container-type: size;
     box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
   }
   canvas { display: block; width: 100%; height: 100%; }
@@ -173,6 +173,7 @@
   .prem-foot { margin-top: 6px; font-size: 12px; color: #cbd5e1; }
   .ward-card small.prem { color: #ffc93c; }
   /* ---------- 오버레이 ---------- */
+  body.portrait .overlay { position: fixed; z-index: 45; }
   .overlay {
     position: absolute; inset: 0; z-index: 30;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -207,7 +208,7 @@
   #rotate-ov .ph { font-size: 64px; animation: rot 1.6s ease-in-out infinite; }
   #rotate-ov p { font-size: 15px; color: #cbd5e1; font-weight: 600; word-break: keep-all; }
   @keyframes rot { 0%,30% { transform: rotate(0deg); } 60%,100% { transform: rotate(90deg); } }
-  @media (orientation: portrait) and (max-width: 900px) and (max-aspect-ratio: 3/4) { #rotate-ov { display: flex; } } /* v2.6 펼친 폴더블(거의 정사각형)은 세로로도 플레이 */
+  /* v3.9 세로 화면에서도 플레이해요 (가로로 돌리라는 안내 없음) */ /* v2.6 펼친 폴더블(거의 정사각형)은 세로로도 플레이 */
   .draft-card {
     background: linear-gradient(180deg, rgba(35,24,62,0.96), rgba(14,10,26,0.98));
     border: 2px solid rgba(250,204,21,0.45); border-radius: 14px; padding: 14px 10px; cursor: pointer;
@@ -361,7 +362,7 @@
       <svg id="map-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="map-top">
         <button id="map-back" class="map-btn hidden" data-t="mapBack">← 전체 지도</button>
-        <div id="map-title" class="map-title">CHASE THE DARK<small>v3.8</small></div>
+        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.0</small></div>
         <span id="map-avg" class="map-chip hidden">★ 0</span>
         <span id="map-gems" class="map-chip">💎 0</span>
         <button id="daily-btn" class="map-btn" data-t="daily">⚡ 일일 도전</button>
@@ -383,7 +384,7 @@
 
     <div id="menu-ov" class="overlay hidden">
       <button id="shop-close" class="map-btn shop-close" data-t="toMap">← 지도로</button>
-      <div class="badge">v3.8 · <span data-t="shopT">강화·설정</span></div>
+      <div class="badge">v4.0 · <span data-t="shopT">강화·설정</span></div>
       <h1>CHASE THE DARK</h1><div class="subtitle" data-t="subTitle">어둠의 추격</div>
       <p class="sub" data-t="sub">어둠의 그림자가 쫓아와요. 몬스터를 함정으로 유인하고, 손전등으로 톱날을 끄고, 탈출 포털까지 달리세요.</p>
       <div class="legend">
@@ -495,6 +496,7 @@
   Object.assign(TT, {"tapStart": ["Tap to start", "화면을 눌러 시작", "タップでスタート", "点击开始", "點擊開始", "Tippen zum Starten", "Touche pour commencer", "Toca para empezar", "Нажми, чтобы начать", "Toque para começar", "Ketuk untuk mulai"], "privacyB": ["Privacy choices", "개인정보 선택", "プライバシー設定", "隐私选项", "隱私選項", "Datenschutz-Optionen", "Choix de confidentialité", "Opciones de privacidad", "Настройки конфиденциальности", "Opções de privacidade", "Pilihan privasi"], "licB": ["Open-source licenses", "오픈소스 라이선스", "オープンソースライセンス", "开源许可", "開源授權", "Open-Source-Lizenzen", "Licences open source", "Licencias de código abierto", "Лицензии open source", "Licenças de código aberto", "Lisensi sumber terbuka"], "licT": ["Open-source licenses", "오픈소스 라이선스", "オープンソースライセンス", "开源许可", "開源授權", "Open-Source-Lizenzen", "Licences open source", "Licencias de código abierto", "Лицензии open source", "Licenças de código aberto", "Lisensi sumber terbuka"], "licClose": ["← Back", "← 돌아가기", "← 戻る", "← 返回", "← 返回", "← Zurück", "← Retour", "← Volver", "← Назад", "← Voltar", "← Kembali"], "licIntro": ["The app is built with these open-source and third-party components. Thank you to their authors.", "이 앱은 아래 오픈소스·외부 구성 요소로 만들었어요. 만든 분들께 감사드려요.", "このアプリは以下のオープンソース・外部コンポーネントで作られています。作者の皆さんに感謝します。", "本应用使用了以下开源及第三方组件，感谢各位作者。", "本應用程式使用了以下開源及第三方元件，感謝各位作者。", "Die App nutzt diese Open-Source- und Drittanbieter-Komponenten. Danke an ihre Autoren.", "L'appli utilise ces composants open source et tiers. Merci à leurs auteurs.", "La app usa estos componentes de código abierto y de terceros. Gracias a sus autores.", "Приложение создано с этими компонентами open source и сторонних разработчиков. Спасибо авторам.", "O app usa estes componentes de código aberto e de terceiros. Obrigado aos autores.", "Aplikasi ini dibuat dengan komponen sumber terbuka dan pihak ketiga ini. Terima kasih kepada para pembuatnya."], "endlessB": ["♾ Endless", "♾ 무한 모드", "♾ エンドレス", "♾ 无尽模式", "♾ 無盡模式", "♾ Endlos", "♾ Sans fin", "♾ Infinito", "♾ Бесконечный", "♾ Infinito", "♾ Tanpa akhir"], "endLock": ["Endless mode opens after clearing all 80 stages, or with Premium.", "무한 모드는 80스테이지를 모두 깨거나 Premium이면 열려요.", "エンドレスは全80ステージクリアか、Premiumで開放されます。", "通关全部80关或拥有Premium后开放无尽模式。", "通關全部80關或擁有Premium後開放無盡模式。", "Der Endlosmodus öffnet sich nach allen 80 Stages oder mit Premium.", "Le mode sans fin s'ouvre après les 80 niveaux, ou avec Premium.", "El modo infinito se abre al superar los 80 niveles o con Premium.", "Бесконечный режим откроется после всех 80 уровней или с Premium.", "O modo infinito abre ao concluir as 80 fases ou com Premium.", "Mode tanpa akhir terbuka setelah 80 tahap selesai atau dengan Premium."], "segN": ["Section {n} · World {w}", "구간 {n} · 월드 {w}", "区間{n} · ワールド{w}", "第{n}段 · 世界 {w}", "第{n}段 · 世界 {w}", "Abschnitt {n} · Welt {w}", "Section {n} · Monde {w}", "Tramo {n} · Mundo {w}", "Отрезок {n} · Мир {w}", "Trecho {n} · Mundo {w}", "Bagian {n} · Dunia {w}"], "segBoss": ["Section {n} · Boss!", "구간 {n} · 보스!", "区間{n} · ボス！", "第{n}段 · 首领！", "第{n}段 · 首領！", "Abschnitt {n} · Boss!", "Section {n} · Boss !", "Tramo {n} · ¡Jefe!", "Отрезок {n} · Босс!", "Trecho {n} · Chefe!", "Bagian {n} · Bos!"], "hudSeg": ["SECTION {n}", "구간 {n}", "区間 {n}", "第{n}段", "第{n}段", "ABSCHNITT {n}", "SECTION {n}", "TRAMO {n}", "ОТРЕЗОК {n}", "TRECHO {n}", "BAGIAN {n}"], "endT": ["Endless · reached section {n}", "무한 모드 · 구간 {n}까지", "エンドレス · 区間{n}まで", "无尽模式 · 到达第{n}段", "無盡模式 · 到達第{n}段", "Endlos · Abschnitt {n} erreicht", "Sans fin · section {n} atteinte", "Infinito · llegaste al tramo {n}", "Бесконечный · отрезок {n}", "Infinito · chegou ao trecho {n}", "Tanpa akhir · sampai bagian {n}"], "endD": ["Score {s} · Best: section {b}, {bs} points · +{g}💎", "점수 {s} · 최고 기록 구간 {b}, {bs}점 · 보석 +{g}", "スコア {s} · 最高記録 区間{b}・{bs}点 · +{g}💎", "得分 {s} · 最佳：第{b}段，{bs}分 · +{g}💎", "得分 {s} · 最佳：第{b}段，{bs}分 · +{g}💎", "Punkte {s} · Rekord: Abschnitt {b}, {bs} Punkte · +{g}💎", "Score {s} · Record : section {b}, {bs} pts · +{g}💎", "Puntos {s} · Récord: tramo {b}, {bs} pts · +{g}💎", "Очки {s} · Рекорд: отрезок {b}, {bs} очк. · +{g}💎", "Pontos {s} · Recorde: trecho {b}, {bs} pts · +{g}💎", "Skor {s} · Terbaik: bagian {b}, {bs} poin · +{g}💎"], "endNew": ["🏆 New endless record!", "🏆 무한 모드 새 기록!", "🏆 エンドレス新記録！", "🏆 无尽模式新纪录！", "🏆 無盡模式新紀錄！", "🏆 Neuer Endlos-Rekord!", "🏆 Nouveau record sans fin !", "🏆 ¡Nuevo récord infinito!", "🏆 Новый рекорд!", "🏆 Novo recorde no infinito!", "🏆 Rekor baru tanpa akhir!"], "rvH": ["Run again?", "한 번 더 달릴까요?", "もう一度走る？", "再跑一次？", "再跑一次？", "Weiterlaufen?", "On repart ?", "¿Seguir corriendo?", "Бежать дальше?", "Correr de novo?", "Lari lagi?"], "rvNote": ["Push the dark back and keep running from here. Once per run.", "어둠을 뒤로 밀어내고 그 자리에서 이어 달려요. 한 판에 한 번이에요.", "闇を押し戻して、その場から走り続けます。1プレイに1回です。", "把黑暗推回去，从原地继续跑。每局一次。", "把黑暗推回去，從原地繼續跑。每局一次。", "Dräng die Dunkelheit zurück und lauf von hier weiter. Einmal pro Lauf.", "Repousse les ténèbres et repars d'ici. Une fois par partie.", "Empuja la oscuridad y sigue desde aquí. Una vez por partida.", "Отбрось тьму и беги дальше отсюда. Один раз за забег.", "Empurre a escuridão e continue daqui. Uma vez por partida.", "Dorong kegelapan mundur dan lanjut dari sini. Sekali per main."], "rvAd": ["📺 Watch an ad to continue", "📺 광고 보고 이어하기", "📺 広告を見て続ける", "📺 看广告继续", "📺 看廣告繼續", "📺 Werbung ansehen & weiter", "📺 Pub pour continuer", "📺 Ver anuncio y seguir", "📺 Реклама и продолжить", "📺 Ver anúncio e continuar", "📺 Tonton iklan & lanjut"], "rvFree": ["▶ Continue", "▶ 바로 이어하기", "▶ 続ける", "▶ 继续", "▶ 繼續", "▶ Weiter", "▶ Continuer", "▶ Seguir", "▶ Продолжить", "▶ Continuar", "▶ Lanjut"], "rvEnd": ["See results", "결과 보기", "結果を見る", "查看结果", "查看結果", "Ergebnis", "Voir le résultat", "Ver resultado", "Итоги", "Ver resultado", "Lihat hasil"], "ftRevive": ["Back in the race!", "다시 출발!", "再スタート！", "重新出发！", "重新出發！", "Weiter geht's!", "C'est reparti !", "¡A correr otra vez!", "Снова в пути!", "De volta à corrida!", "Lanjut lari!"], "dblAd": ["📺 Watch an ad: 💎 x2 (+{g})", "📺 광고 보고 보석 2배 (+{g})", "📺 広告で💎2倍 (+{g})", "📺 看广告💎翻倍 (+{g})", "📺 看廣告💎翻倍 (+{g})", "📺 Werbung: 💎 x2 (+{g})", "📺 Pub : 💎 x2 (+{g})", "📺 Anuncio: 💎 x2 (+{g})", "📺 Реклама: 💎 x2 (+{g})", "📺 Anúncio: 💎 x2 (+{g})", "📺 Iklan: 💎 x2 (+{g})"], "dblFree": ["💎 x2 (+{g})", "보석 2배 받기 (+{g})", "💎 2倍 (+{g})", "💎 翻倍 (+{g})", "💎 翻倍 (+{g})", "💎 x2 (+{g})", "💎 x2 (+{g})", "💎 x2 (+{g})", "💎 x2 (+{g})", "💎 x2 (+{g})", "💎 x2 (+{g})"], "dblDone": ["💎 Doubled! You got {g} gems this run.", "보석 2배! 이번 판에 {g}개를 받았어요.", "💎 2倍！今回は宝石{g}個をゲット。", "💎 翻倍！本局获得{g}颗宝石。", "💎 翻倍！本局獲得{g}顆寶石。", "💎 Verdoppelt! {g} Edelsteine in diesem Lauf.", "💎 Doublé ! {g} gemmes cette partie.", "💎 ¡Doble! {g} gemas en esta partida.", "💎 Удвоено! {g} самоцветов за забег.", "💎 Dobrado! {g} gemas nesta partida.", "💎 Dobel! Dapat {g} permata kali ini."], "adNo": ["No ad is ready right now. Try again in a moment.", "지금은 광고를 불러올 수 없어요. 잠시 뒤 다시 해 보세요.", "今は広告を読み込めません。少ししてからもう一度お試しください。", "现在无法加载广告，请稍后再试。", "現在無法載入廣告，請稍後再試。", "Gerade ist keine Werbung bereit. Versuch es gleich nochmal.", "Aucune pub disponible. Réessaie dans un instant.", "No hay anuncio disponible. Inténtalo en un momento.", "Реклама сейчас недоступна. Попробуй чуть позже.", "Nenhum anúncio disponível agora. Tente de novo em instantes.", "Iklan belum siap. Coba lagi sebentar."], "adSkip": ["Watch the ad to the end to get it.", "광고를 끝까지 봐야 받을 수 있어요.", "最後まで見ると受け取れます。", "看完广告才能领取。", "看完廣告才能領取。", "Schau die Werbung bis zum Ende.", "Regarde la pub jusqu'au bout.", "Mira el anuncio hasta el final.", "Досмотри рекламу до конца.", "Assista ao anúncio até o fim.", "Tonton iklan sampai habis."], "fakeRw": ["📺 Rewarded ad goes here (test)", "📺 보상형 광고 자리 (시험판)", "📺 リワード広告の枠（テスト）", "📺 激励广告位置（测试）", "📺 獎勵廣告位置（測試）", "📺 Platz für Prämienwerbung (Test)", "📺 Emplacement pub récompense (test)", "📺 Espacio de anuncio con premio (prueba)", "📺 Место для рекламы с наградой (тест)", "📺 Espaço de anúncio premiado (teste)", "📺 Tempat iklan berhadiah (tes)"], "fakeIn": ["📺 Full-screen ad goes here (test)", "📺 전면 광고 자리 (시험판)", "📺 全画面広告の枠（テスト）", "📺 全屏广告位置（测试）", "📺 全螢幕廣告位置（測試）", "📺 Platz für Vollbildwerbung (Test)", "📺 Emplacement pub plein écran (test)", "📺 Espacio de anuncio a pantalla completa (prueba)", "📺 Место для полноэкранной рекламы (тест)", "📺 Espaço de anúncio em tela cheia (teste)", "📺 Tempat iklan layar penuh (tes)"], "shopPrem": ["✨ No ads · Premium", "✨ 광고 제거·프리미엄", "✨ 広告なし · Premium", "✨ 去广告 · Premium", "✨ 去廣告 · Premium", "✨ Werbefrei · Premium", "✨ Sans pub · Premium", "✨ Sin anuncios · Premium", "✨ Без рекламы · Premium", "✨ Sem anúncios · Premium", "✨ Tanpa iklan · Premium"], "premD": ["No ads · 4 exclusive outfit & lantern sets · Endless mode · All stages open now", "광고 제거 · 전용 옷·등불 4세트 · 무한 모드 · 전 스테이지 바로 열림", "広告なし · 専用の衣装とランタン4セット · エンドレス · 全ステージすぐ解放", "去广告 · 4套专属服装与灯笼 · 无尽模式 · 立即解锁全部关卡", "去廣告 · 4套專屬服裝與燈籠 · 無盡模式 · 立即解鎖全部關卡", "Werbefrei · 4 exklusive Outfit- & Laternen-Sets · Endlosmodus · Alle Stages sofort offen", "Sans pub · 4 tenues et lanternes exclusives · Mode sans fin · Tous les niveaux ouverts", "Sin anuncios · 4 conjuntos exclusivos de ropa y farol · Modo infinito · Todos los niveles abiertos", "Без рекламы · 4 эксклюзивных набора одежды и фонарей · Бесконечный режим · Все уровни сразу", "Sem anúncios · 4 conjuntos exclusivos de roupa e lanterna · Modo infinito · Todas as fases liberadas", "Tanpa iklan · 4 set pakaian & lentera eksklusif · Mode tanpa akhir · Semua tahap langsung terbuka"], "basicD": ["No ads. Continue and 💎 x2 without ads.", "광고만 제거해요. 이어하기와 보석 2배는 광고 없이 바로 받아요.", "広告だけを消します。続行と💎2倍も広告なしで。", "只去除广告。继续和💎翻倍也无需看广告。", "只去除廣告。繼續和💎翻倍也無需看廣告。", "Nur werbefrei. Weiterlaufen und 💎 x2 ohne Werbung.", "Juste sans pub. Continuer et 💎 x2 sans pub.", "Solo sin anuncios. Seguir y 💎 x2 sin anuncios.", "Только без рекламы. Продолжение и 💎 x2 без рекламы.", "Só sem anúncios. Continuar e 💎 x2 sem anúncios.", "Hanya tanpa iklan. Lanjut dan 💎 x2 tanpa iklan."], "upT": ["Upgrade to Premium", "Premium으로 올리기", "Premiumにアップグレード", "升级为Premium", "升級為Premium", "Auf Premium upgraden", "Passer à Premium", "Mejorar a Premium", "Перейти на Premium", "Atualizar para Premium", "Tingkatkan ke Premium"], "upD": ["Adds the 4 outfit sets, endless mode and all stages to Basic.", "Basic에 전용 꾸미기·무한 모드·전 스테이지를 더해요.", "Basicに専用衣装4セット・エンドレス・全ステージを追加します。", "为Basic增加4套专属服装、无尽模式和全部关卡。", "為Basic增加4套專屬服裝、無盡模式和全部關卡。", "Ergänzt Basic um 4 Outfit-Sets, Endlosmodus und alle Stages.", "Ajoute à Basic les 4 tenues, le mode sans fin et tous les niveaux.", "Añade a Basic los 4 conjuntos, el modo infinito y todos los niveles.", "Добавляет к Basic 4 набора, бесконечный режим и все уровни.", "Adiciona ao Basic os 4 conjuntos, o modo infinito e todas as fases.", "Menambah 4 set pakaian, mode tanpa akhir, dan semua tahap ke Basic."], "buyB": ["Buy", "구매", "購入", "购买", "購買", "Kaufen", "Acheter", "Comprar", "Купить", "Comprar", "Beli"], "ownedB": ["Owned", "보유 중", "購入済み", "已拥有", "已擁有", "Gekauft", "Acheté", "Comprado", "Куплено", "Comprado", "Dimiliki"], "restore": ["Restore purchases", "구매 복원", "購入を復元", "恢复购买", "恢復購買", "Käufe wiederherstellen", "Restaurer les achats", "Restaurar compras", "Восстановить покупки", "Restaurar compras", "Pulihkan pembelian"], "iapApp": ["Purchases work in the app.", "결제는 앱에서 할 수 있어요.", "購入はアプリで行えます。", "请在应用内购买。", "請在應用程式內購買。", "Käufe gehen in der App.", "Les achats se font dans l'appli.", "Las compras se hacen en la app.", "Покупки доступны в приложении.", "As compras funcionam no app.", "Pembelian bisa di aplikasi."], "iapFail": ["The purchase did not go through.", "결제가 완료되지 않았어요.", "購入は完了しませんでした。", "购买未完成。", "購買未完成。", "Der Kauf hat nicht geklappt.", "L'achat n'a pas abouti.", "La compra no se completó.", "Покупка не прошла.", "A compra não foi concluída.", "Pembelian tidak berhasil."], "iapOk": ["Thank you! Unlocked.", "고마워요! 열렸어요.", "ありがとう！解放されました。", "谢谢！已解锁。", "謝謝！已解鎖。", "Danke! Freigeschaltet.", "Merci ! Débloqué.", "¡Gracias! Desbloqueado.", "Спасибо! Открыто.", "Obrigado! Liberado.", "Terima kasih! Sudah terbuka."], "restOk": ["Purchases restored.", "구매를 복원했어요.", "購入を復元しました。", "已恢复购买。", "已恢復購買。", "Käufe wiederhergestellt.", "Achats restaurés.", "Compras restauradas.", "Покупки восстановлены.", "Compras restauradas.", "Pembelian dipulihkan."], "restNone": ["No purchases found for this account.", "이 계정에서 찾은 구매가 없어요.", "このアカウントの購入は見つかりません。", "此账号没有找到购买记录。", "此帳號沒有找到購買紀錄。", "Keine Käufe für dieses Konto gefunden.", "Aucun achat trouvé pour ce compte.", "No hay compras en esta cuenta.", "Покупок на этом аккаунте нет.", "Nenhuma compra nesta conta.", "Tidak ada pembelian di akun ini."], "iapWait": ["One moment…", "잠시만요…", "少々お待ちください…", "请稍候…", "請稍候…", "Einen Moment…", "Un instant…", "Un momento…", "Секунду…", "Um momento…", "Sebentar…"], "wardPrem": ["Premium", "Premium 전용", "Premium専用", "Premium专属", "Premium專屬", "Nur Premium", "Premium", "Solo Premium", "Только Premium", "Só Premium", "Khusus Premium"], "co8": ["Starlight", "별빛", "星明かり", "星光", "星光", "Sternenlicht", "Lueur d'étoiles", "Luz de estrellas", "Звёздный свет", "Luz das estrelas", "Cahaya bintang"], "co9": ["Dawn", "새벽", "夜明け", "黎明", "黎明", "Morgenröte", "Aube", "Amanecer", "Рассвет", "Alvorada", "Fajar"], "co10": ["Ghost", "유령", "ゆうれい", "幽灵", "幽靈", "Geist", "Fantôme", "Fantasma", "Призрак", "Fantasma", "Hantu"], "co11": ["Golden Knight", "황금 기사", "黄金の騎士", "黄金骑士", "黃金騎士", "Goldritter", "Chevalier d'or", "Caballero dorado", "Золотой рыцарь", "Cavaleiro dourado", "Ksatria emas"], "la9": ["Star lantern", "별 등불", "星のランタン", "星星灯笼", "星星燈籠", "Sternlaterne", "Lanterne étoile", "Farol estrella", "Звёздный фонарь", "Lanterna estrela", "Lentera bintang"], "la10": ["Sun lantern", "해 등불", "太陽のランタン", "太阳灯笼", "太陽燈籠", "Sonnenlaterne", "Lanterne soleil", "Farol sol", "Солнечный фонарь", "Lanterna sol", "Lentera matahari"], "la11": ["Ghost fire", "도깨비불", "鬼火", "鬼火", "鬼火", "Irrlicht", "Feu follet", "Fuego fatuo", "Блуждающий огонёк", "Fogo-fátuo", "Api hantu"], "la12": ["Crown lantern", "왕관 등불", "王冠のランタン", "王冠灯笼", "王冠燈籠", "Kronenlaterne", "Lanterne couronne", "Farol corona", "Фонарь-корона", "Lanterna coroa", "Lentera mahkota"], "ward": ["👘 Wardrobe", "👘 옷장", "👘 衣装", "👘 衣柜", "👘 衣櫃", "👘 Garderobe", "👘 Garde-robe", "👘 Armario", "👘 Гардероб", "👘 Guarda-roupa", "👘 Lemari"], "wardT": ["Wardrobe", "옷장", "衣装", "衣柜", "衣櫃", "Garderobe", "Garde-robe", "Armario", "Гардероб", "Guarda-roupa", "Lemari"], "wardOut": ["Outfits", "옷", "衣装", "服装", "服裝", "Outfits", "Tenues", "Ropa", "Одежда", "Roupas", "Pakaian"], "wardLamp": ["Lanterns", "등불", "ランタン", "灯笼", "燈籠", "Laternen", "Lanternes", "Faroles", "Фонари", "Lanternas", "Lentera"], "wardOn": ["Wearing", "입는 중", "着用中", "穿戴中", "穿戴中", "Angezogen", "Porté", "Puesto", "Надето", "Usando", "Dipakai"], "wardLock": ["World {w}: ★ {n}/35", "월드 {w} 별 {n}/35", "ワールド{w} ★ {n}/35", "世界 {w}：★ {n}/35", "世界 {w}：★ {n}/35", "Welt {w}: ★ {n}/35", "Monde {w} : ★ {n}/35", "Mundo {w}: ★ {n}/35", "Мир {w}: ★ {n}/35", "Mundo {w}: ★ {n}/35", "Dunia {w}: ★ {n}/35"], "wardFree": ["From the start", "처음부터", "最初から", "初始拥有", "初始擁有", "Von Anfang an", "Dès le début", "Desde el inicio", "С самого начала", "Desde o início", "Sejak awal"], "wardHint": ["Earn 35 of 50 stars in a world to get its outfit and lantern. Looks only: no effect on difficulty.", "한 월드에서 별 50개 중 35개를 모으면 그 월드의 옷과 등불을 받아요. 모습만 바뀌고 난이도는 그대로예요.", "ワールドで星50個中35個を集めると、そのワールドの衣装とランタンがもらえます。見た目だけで難しさは変わりません。", "在一个世界收集50颗星中的35颗，即可获得该世界的服装和灯笼。只改变外观，不影响难度。", "在一個世界收集50顆星中的35顆，即可獲得該世界的服裝和燈籠。只改變外觀，不影響難度。", "Sammle 35 von 50 Sternen in einer Welt für ihr Outfit und ihre Laterne. Nur Optik, keine Auswirkung auf die Schwierigkeit.", "Gagne 35 étoiles sur 50 dans un monde pour sa tenue et sa lanterne. Juste le look, la difficulté ne change pas.", "Consigue 35 de 50 estrellas en un mundo para su ropa y su farol. Solo apariencia, sin efecto en la dificultad.", "Собери 35 из 50 звёзд в мире, чтобы получить его одежду и фонарь. Только внешний вид, сложность не меняется.", "Junte 35 de 50 estrelas num mundo para ganhar a roupa e a lanterna dele. Só visual, não muda a dificuldade.", "Kumpulkan 35 dari 50 bintang di satu dunia untuk pakaian dan lenteranya. Hanya tampilan, tidak mengubah kesulitan."], "promoT": ["World {w} promotion! New: {i}", "월드 {w} 진급! 새 꾸미기: {i}", "ワールド{w} 昇格！新しい衣装：{i}", "世界 {w} 晋级！新装扮：{i}", "世界 {w} 晉級！新裝扮：{i}", "Welt {w} aufgestiegen! Neu: {i}", "Monde {w} : promotion ! Nouveau : {i}", "¡Ascenso en el mundo {w}! Nuevo: {i}", "Мир {w}: повышение! Новое: {i}", "Promoção no mundo {w}! Novo: {i}", "Naik tingkat dunia {w}! Baru: {i}"], "promoStar": ["★ {n}/35 to promotion", "진급까지 별 {n}/35", "昇格まで ★ {n}/35", "晋级 ★ {n}/35", "晉級 ★ {n}/35", "★ {n}/35 bis Aufstieg", "★ {n}/35 pour la promotion", "★ {n}/35 para ascender", "★ {n}/35 до повышения", "★ {n}/35 para promoção", "★ {n}/35 menuju naik tingkat"], "promoDone": ["★ {n}/50 · promoted", "별 {n}/50 · 진급 완료", "★ {n}/50 · 昇格済み", "★ {n}/50 · 已晋级", "★ {n}/50 · 已晉級", "★ {n}/50 · aufgestiegen", "★ {n}/50 · promu", "★ {n}/50 · ascendido", "★ {n}/50 · повышен", "★ {n}/50 · promovido", "★ {n}/50 · sudah naik"], "co0": ["Yellow cloak", "노랑 망토", "黄色いマント", "黄色斗篷", "黃色斗篷", "Gelber Umhang", "Cape jaune", "Capa amarilla", "Жёлтый плащ", "Capa amarela", "Jubah kuning"], "co1": ["Frog raincoat", "개구리 우비", "カエルのレインコート", "青蛙雨衣", "青蛙雨衣", "Frosch-Regenmantel", "Imper grenouille", "Impermeable de rana", "Лягушачий дождевик", "Capa de chuva de sapo", "Jas hujan katak"], "co2": ["Pumpkin cloak", "호박 망토", "カボチャのマント", "南瓜斗篷", "南瓜斗篷", "Kürbisumhang", "Cape citrouille", "Capa de calabaza", "Тыквенный плащ", "Capa de abóbora", "Jubah labu"], "co3": ["Mushroom cap", "버섯 모자", "キノコのかさ", "蘑菇帽", "蘑菇帽", "Pilzhut", "Chapeau champignon", "Sombrero de seta", "Грибная шляпка", "Chapéu de cogumelo", "Topi jamur"], "co4": ["Snow fur", "하얀 털옷", "雪のファー", "雪地毛皮", "雪地毛皮", "Schneepelz", "Fourrure des neiges", "Piel de nieve", "Снежный мех", "Pele de neve", "Bulu salju"], "co5": ["Clockwork cloak", "태엽 망토", "ぜんまいのマント", "发条斗篷", "發條斗篷", "Uhrwerk-Umhang", "Cape mécanique", "Capa de engranajes", "Заводной плащ", "Capa de engrenagem", "Jubah jam mekanik"], "co6": ["Sand scarf", "모래 스카프", "砂のスカーフ", "沙漠围巾", "沙漠圍巾", "Sandschal", "Écharpe des sables", "Bufanda de arena", "Песчаный шарф", "Cachecol de areia", "Syal pasir"], "co7": ["Shadow crown", "그림자 왕관", "影の王冠", "暗影王冠", "暗影王冠", "Schattenkrone", "Couronne d'ombre", "Corona de sombra", "Корона тени", "Coroa sombria", "Mahkota bayangan"], "la0": ["Paper lantern", "기본 등불", "紙のランタン", "纸灯笼", "紙燈籠", "Papierlaterne", "Lanterne en papier", "Farol de papel", "Бумажный фонарь", "Lanterna de papel", "Lentera kertas"], "la1": ["Gold lantern", "금빛 등불", "金色のランタン", "金色灯笼", "金色燈籠", "Goldene Laterne", "Lanterne dorée", "Farol dorado", "Золотой фонарь", "Lanterna dourada", "Lentera emas"], "la2": ["Green glass lantern", "초록 유리 등불", "緑ガラスのランタン", "绿玻璃灯笼", "綠玻璃燈籠", "Grüne Glaslaterne", "Lanterne de verre vert", "Farol de cristal verde", "Фонарь из зелёного стекла", "Lanterna de vidro verde", "Lentera kaca hijau"], "la3": ["Pumpkin lantern", "호박 등불", "カボチャのランタン", "南瓜灯笼", "南瓜燈籠", "Kürbislaterne", "Lanterne citrouille", "Farol de calabaza", "Тыквенный фонарь", "Lanterna de abóbora", "Lentera labu"], "la4": ["Mushroom lantern", "버섯 갓 등불", "キノコのランタン", "蘑菇灯笼", "蘑菇燈籠", "Pilzlaterne", "Lanterne champignon", "Farol de seta", "Грибной фонарь", "Lanterna de cogumelo", "Lentera jamur"], "la5": ["Ice crystal lantern", "얼음 결정 등불", "氷の結晶ランタン", "冰晶灯笼", "冰晶燈籠", "Eiskristall-Laterne", "Lanterne de cristal de glace", "Farol de cristal de hielo", "Фонарь из ледяного кристалла", "Lanterna de cristal de gelo", "Lentera kristal es"], "la6": ["Gear lantern", "톱니 등불", "歯車のランタン", "齿轮灯笼", "齒輪燈籠", "Zahnrad-Laterne", "Lanterne à engrenages", "Farol de engranajes", "Фонарь-шестерёнка", "Lanterna de engrenagem", "Lentera roda gigi"], "la7": ["Magic lamp", "요술 램프", "魔法のランプ", "魔法神灯", "魔法神燈", "Wunderlampe", "Lampe magique", "Lámpara mágica", "Волшебная лампа", "Lâmpada mágica", "Lampu ajaib"], "la8": ["Moon lantern", "달 등불", "月のランタン", "月亮灯笼", "月亮燈籠", "Mondlaterne", "Lanterne lune", "Farol de luna", "Лунный фонарь", "Lanterna lua", "Lentera bulan"]}); // v3.4 옷장·진급·광고·결제·무한 모드·라이선스 문구 11개 언어
   Object.assign(TT, {"parry":["Parry","반격","パリィ","反击","反擊","Parieren","Parade","Contraataque","Парирование","Defesa","Tangkis"],"on":["On","켬","オン","开","開","An","Oui","Sí","Вкл","Lig.","Nyala"],"off":["Off","끔","オフ","关","關","Aus","Non","No","Выкл","Desl.","Mati"],"ftParry":["PARRY!","반격!","パリィ！","反击！","反擊！","PARIERT!","PARADE !","¡CONTRA!","ПАРИРОВАНО!","DEFESA!","TANGKIS!"],"parryHint":["Tap the light pulse as a dasher lunges to throw it back","돌진 몬스터가 달려들 때 빛 파동을 누르면 되받아쳐요","突進してくる瞬間に光の波動で弾き返す","冲刺怪扑来时按光波可反弹回去","衝刺怪撲來時按光波可反彈回去","Lichtpuls beim Ansprung: Angreifer zurückwerfen","Onde au moment du bond : renvoie l’ennemi","Pulso justo al lanzarse: lo devuelves","Вспышка в момент рывка — отбросит врага","Pulso na hora do bote: devolve o inimigo","Pulsa saat diterjang: lempar balik"],"tapPulse":["Tap the screen for a light pulse · Knock monsters into traps and the dark","화면을 짧게 탭하면 빛 파동 · 몬스터를 함정과 어둠으로 날려요","画面タップで光の波動・モンスターを罠と闇へ吹き飛ばせ","轻点屏幕发出光波 · 把怪物打进陷阱和黑暗","輕點螢幕發出光波 · 把怪物打進陷阱和黑暗","Kurz tippen = Lichtpuls · Monster in Fallen und Dunkelheit schleudern","Toucher = onde · Projette les monstres dans les pièges et l’ombre","Toca = pulso · Lanza monstruos a trampas y oscuridad","Тап — вспышка · Отбрасывай монстров в ловушки и тьму","Toque = pulso · Jogue monstros em armadilhas e na escuridão","Ketuk = pulsa · Lempar monster ke jebakan dan gelap"]});
   Object.assign(TT, {"padTap":["Tap = light pulse","탭 = 빛 파동","タップ＝光の波動","轻点 = 光波","輕點 = 光波","Tippen = Lichtpuls","Toucher = onde","Toca = pulso","Тап = вспышка","Toque = pulso","Ketuk = pulsa"]});
+  Object.assign(TT, {"gemCharge":["Gems charge the light pulse ⚡ · Tap to knock monsters into traps and the dark","보석을 모으면 빛 파동이 충전돼요 ⚡ · 탭해서 몬스터를 함정과 어둠으로 날려요","宝石を集めると光の波動がチャージ ⚡・タップでモンスターを罠と闇へ","收集宝石为光波充能 ⚡ · 点击把怪物打进陷阱和黑暗","收集寶石為光波充能 ⚡ · 點擊把怪物打進陷阱和黑暗","Edelsteine laden den Lichtpuls ⚡ · Tippen schleudert Monster in Fallen und Dunkelheit","Les gemmes chargent l’onde ⚡ · Touche pour projeter les monstres dans les pièges et l’ombre","Las gemas cargan el pulso ⚡ · Toca para lanzar monstruos a trampas y oscuridad","Самоцветы заряжают вспышку ⚡ · Тап — отбрось монстров в ловушки и тьму","Gemas carregam o pulso ⚡ · Toque para jogar monstros em armadilhas e na escuridão","Permata mengisi pulsa cahaya ⚡ · Ketuk untuk melempar monster ke jebakan dan gelap"]});
   const I18N = {};
   LANGS.forEach(([c], i) => { const o = I18N[c] = {}; for (const k in TT) o[k] = TT[k][i]; o.shopT = o.shop.replace(/^\S+\s*/, ''); });
   for (const k in I18N.fr) I18N.fr[k] = I18N.fr[k].replace(/ ([!?:;»])/g, '\u202f$1');
@@ -557,11 +559,11 @@
   const ctx = canvas.getContext('2d');
 
   // ===== 화면: v0.4.2의 16:9 고정 + 클로즈업 줌 =====
-  const W = 1280, H = 720;
+  const W = 960, H = 720; // v3.9 세로 화면용 4:3 (보이는 앞쪽 거리는 줄고, 주인공을 왼쪽 26%에 둬 앞을 더 봐요)
   const Z = 1.38;            // VIEW_ZOOM (v1.4: 바닥 위아래가 화면에 딱 맞게. 대신 주인공·보석·적 그림을 키움)
   const VW = W / Z;          // 보이는 월드 폭 (~928)
   const VH = H / Z;          // 보이는 월드 높이 (~522): 26~548을 고정으로 보여줘요
-  const CAM_L = 0.32;        // 주인공을 화면 왼쪽 32%에
+  const CAM_L = 0.26;        // 주인공을 화면 왼쪽 32%에
   const CAM_Y = 26;          // v1.4: 위아래로 흔들리지 않고 바닥 전체가 늘 보여요
   const GEM_K = 1.16, MON_K = 1.23; // v1.4: 보석 그림 16%, 적 그림 23%(판정 10% 별도) 크게
   // ===== 월드: v0.6 플레이 공간 =====
@@ -720,10 +722,11 @@
       c.strokeStyle = 'rgba(122,74,30,0.45)'; c.lineWidth = 2;
       for (const o of [-kr * 0.3, 0, kr * 0.3]) { c.beginPath(); c.moveTo(kx + o, ky - kr * 0.32); c.lineTo(kx + o, ky + kr * 0.32); c.stroke(); }
     } else {
-      const rdy = G.pulseCd <= 0; c.fillText(rdy ? '⚡' : '🔦', kx, ky + 1);
+      const rdy = G.pc > 0 && G.pulseCd <= 0; c.fillText(rdy ? '⚡' : '🔦', kx, ky + 1);
+      for (let q = 0; q < PC_MAX; q++) { c.fillStyle = q < G.pc ? '#ffd84d' : 'rgba(30,20,10,0.5)'; c.beginPath(); c.arc(kx - 7 + q * 14, ky - kr - 14, 5, 0, Math.PI * 2); c.fill(); }
       c.lineWidth = 4; c.strokeStyle = 'rgba(30,20,10,0.45)'; c.beginPath(); c.arc(kx, ky, kr + 6, 0, Math.PI * 2); c.stroke();
       c.strokeStyle = rdy ? 'rgba(255,216,77,' + (0.7 + 0.3 * Math.sin(T * 0.008)) + ')' : '#ffd84d';
-      c.beginPath(); c.arc(kx, ky, kr + 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (rdy ? 1 : 1 - G.pulseCd / Math.max(0.1, P.pulseMax))); c.stroke();
+      c.beginPath(); c.arc(kx, ky, kr + 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (G.pc >= PC_MAX ? 1 : G.pcF / P.pcNeed)); c.stroke();
     }
     // 이름표
     c.globalAlpha = (playing ? 1 : 0.45) * (S.on ? 0.5 : 0.85);
@@ -757,23 +760,29 @@
   function resize() {
     const SA = PADS ? safeArea() : { l: 0, t: 0, r: 0, b: 0 };
     const vw = window.innerWidth - SA.l - SA.r, vh = window.innerHeight - SA.t - SA.b;
-    let bw = vw, bh = vw * 9 / 16, mt = 0;
-    if (PADS) { // v1.2 양옆에 조이스틱 칸을 남겨요. 여백이 모자라면 게임 화면을 조금 줄여요
+    let bw = vw, bh = vw * 3 / 4, mt = 0;
+    const BCL = typeof document !== 'undefined' && document.body && document.body.classList; if (BCL) BCL.remove('portrait');
+    if (PADS && vh > vw * 1.15) { // v3.9 세로 폰: 게임은 위, 이동·조준 패드는 아래 한 손 거리
+      bw = vw; bh = vw * 3 / 4; if (bh > vh * 0.6) { bh = vh * 0.6; bw = bh * 4 / 3; }
+      mt = 6; const padTop = SA.t + mt + bh;
+      layoutPads(vw / 2, Math.max(120, SA.t + vh - padTop), padTop, true);
+      if (BCL) BCL.add('portrait');
+    } else if (PADS) { // v1.2 양옆에 조이스틱 칸을 남겨요. 여백이 모자라면 게임 화면을 조금 줄여요
       const need = Math.max(100, Math.min(180, vh * 0.31)); // v1.3: 칸을 조금 좁혀 게임 화면을 넓혀요
-      let sw = Math.max(200, vw - need * 2); if (sw * 9 / 16 > vh) sw = vh * 16 / 9;
+      let sw = Math.max(200, vw - need * 2); if (sw * 3 / 4 > vh) sw = vh * 4 / 3;
       // v2.6 태블릿·폴더블(화면이 덜 길쭉함): 게임은 위에 넓게, 조이스틱은 아래 빈 곳
       const needB = Math.max(120, Math.min(220, vh * 0.24));
-      const bh2 = Math.min(vw * 9 / 16, vh - needB), bw2 = bh2 * 16 / 9;
+      const bh2 = Math.min(vw * 3 / 4, vh - needB), bw2 = bh2 * 4 / 3;
       if (bw2 > sw * 1.05) {
         bw = bw2; bh = bh2;
         const padH = Math.min(vh - bh, Math.max(needB, 320));
         mt = Math.max(0, (vh - padH - bh) / 2);
         layoutPads(vw / 2, padH, SA.t + vh - padH, true);
       } else {
-        bw = sw; bh = bw * 9 / 16;
+        bw = sw; bh = bw * 3 / 4;
         layoutPads((vw - bw) / 2, vh, SA.t, false);
       }
-    } else if (bh > vh) { bh = vh; bw = vh * 16 / 9; }
+    } else if (bh > vh) { bh = vh; bw = vh * 4 / 3; }
     stageWrapper.style.width = `${Math.floor(bw)}px`;
     stageWrapper.style.height = `${Math.floor(bh)}px`;
     stageWrapper.style.marginTop = mt ? `${Math.floor(mt)}px` : '';
@@ -795,7 +804,7 @@
     if (typeof fitSoon === 'function') fitSoon(); // v2.6 크기가 바뀌면 글자 맞춤 다시
     // v0.9 세로로 돌리면 자동 일시정지 · v2.6 폴더블을 접거나 펼쳐 너비가 크게 바뀌어도 일시정지 (주소창 높이 변화는 무시)
     const tall = window.innerWidth / Math.max(1, window.innerHeight) < 0.75 && window.innerWidth <= 900;
-    if (mode === 'play' && (tall || (prevW && Math.abs(window.innerWidth - prevW) > 60))) togglePause();
+    if (mode === 'play' && prevW && Math.abs(window.innerWidth - prevW) > 60) togglePause(); void tall;
   });
   resize(); LAYOUT.w = window.innerWidth;
 
@@ -1530,7 +1539,7 @@
     $('map-avg').classList.toggle('hidden', w < 0);
     $('map-avg').textContent = LT('avg', { a: fmtAvg(avg) }) + (w >= 0 ? ' · ' + (promoted(w) ? LT('promoDone', { n: worldStars(w) }) : LT('promoStar', { n: worldStars(w) })) : '');
     const wb = $('ward-btn'); if (wb) wb.classList.toggle('dot', !!save.wardNew);
-    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v3.8</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
+    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.0</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
     const n = w < 0 ? nextStage() : nextInWorld(w);
     const pb = $('play-btn');
     pb.classList.toggle('hidden', !n);
@@ -1926,7 +1935,7 @@
 
   function startRun(isDaily) {
     statsReset();
-    G.revived = false; G.rw = false; G.dbl = false; G.leaving = false; G.gain = 0;
+    G.revived = false; G.rw = false; G.offer = false; G.dbl = false; G.leaving = false; G.gain = 0;
     $('revive-ov').classList.add('hidden');
     daily = isDaily;
     if (daily) STAGE = null;
@@ -1961,7 +1970,7 @@
       greed: 1 + (save.grd - 1) * 0.15,
       trapAmp: 0, slowAura: 0, hasDecoy: false, decoyEvery: 7.0,
       aim: 0, fx: 1, fy: 0,
-      lampLen: 300, lampSpread: 0.33, lampRate: 1 / 0.75, pulseMax: 1.5, snare: 0, launch: 0
+      lampLen: 300, lampSpread: 0.33, lampRate: 1 / 0.75, pulseMax: 0.6, pcNeed: 10, snare: 0, launch: 0
     });
     monsters = []; traps = []; gems = []; parts = []; texts = []; decoys = []; rings = []; tents = [];
     banner = null; warnB = null;
@@ -1995,7 +2004,7 @@
       el.innerHTML = `${lv > 1 ? `<div class="draft-lv">${LT('lvUp', { lv })}</div>` : ''}<div class="draft-ic">${ab.ic}</div><div class="draft-t">${ab.t}</div><div class="draft-d">${lv > 1 ? ab.d2 : ab.d}</div>`;
       el.onclick = () => {
         G.abLv[ab.id] = lv;
-        if (ab.id === 'dash') { P.spd *= 1.18; P.pulseMax = Math.max(1, P.pulseMax - 0.4); }
+        if (ab.id === 'dash') { P.spd *= 1.18; P.pcNeed = Math.max(6, P.pcNeed - 3); }
         if (ab.id === 'shield') P.shield += 1;
         if (ab.id === 'magnet') { P.magR += 85; P.greed += 0.25; }
         if (ab.id === 'trap_amp') P.trapAmp = lv;
@@ -2222,10 +2231,19 @@
     }
     return false;
   }
+  const PC_MAX = 2;
+  function pcGain(v) {
+    if (G.pc >= PC_MAX) { G.pcF = 0; return; }
+    G.pcF += v;
+    while (G.pcF >= P.pcNeed && G.pc < PC_MAX) { G.pcF -= P.pcNeed; G.pc++; addText(P.x - 10, P.y - 40, '⚡', C.light); }
+    if (G.pc >= PC_MAX) G.pcF = 0;
+  }
   function lightPulse() {
     if (mode !== 'play') return;
     if (tryParry()) return;
     if (G.pulseCd > 0) return;
+    if (G.pc <= 0) { if (T - (G.pcMsgT || 0) > 900) { G.pcMsgT = T; addText(P.x - 30, P.y - 34, '💎 ' + Math.ceil(P.pcNeed - G.pcF), C.gem); } return; }
+    G.pc--; G.pulses = (G.pulses || 0) + 1;
     G.pulseCd = P.pulseMax;
     G.pulseWave = 1;
     G.dash = 0.28;
@@ -2294,7 +2312,7 @@
   const markAd = () => { if (typeof window !== 'undefined') window.CTD_lastAdAt = Date.now(); };
   const lastAd = () => (typeof window !== 'undefined' && window.CTD_lastAdAt) || 0;
   // 전면 광고 (Toybox 기준): 매 판 끝, 첫 5판 없음, 2분 안에 광고를 봤으면 건너뜀, 이번에 보상형을 봤으면 건너뜀, 광고 제거 구매자는 없음
-  const interOk = () => !NOADS() && !G.rw && !G.endless && save.adRuns > 5 && Date.now() - lastAd() >= 120000;
+  const interOk = () => !NOADS() && !G.rw && !G.offer && !G.endless && save.adRuns > 5 && Date.now() - lastAd() >= 120000;
   function leaveEnd(fn) {
     if (G.leaving) return; G.leaving = true;
     if (!interOk()) return fn();
@@ -2317,7 +2335,7 @@
   }
   function showDbl() {
     const b = $('dbl-btn'); $('ad-msg').classList.add('hidden');
-    b.classList.toggle('hidden', !(G.gain >= 3) || !!G.endless); b.textContent = LT(NOADS() ? 'dblFree' : 'dblAd', { g: G.gain });
+    b.classList.toggle('hidden', !(G.gain >= 3) || !!G.endless); b.textContent = LT(NOADS() ? 'dblFree' : 'dblAd', { g: G.gain }); if (!b.classList.contains('hidden')) G.offer = true;
   }
   function giveDbl() { save.gems += G.gain; G.dbl = true; syncSave(); $('dbl-btn').classList.add('hidden'); const m = $('ad-msg'); m.textContent = LT('dblDone', { g: G.gain * 2 }); m.classList.remove('hidden'); SND.buy(); }
 
@@ -2938,7 +2956,7 @@
         g.y += Math.sin(a) * 520 * dt;
       }
       if (d < P.visR + g.r + 4) {
-        G.gems += g.val;
+        G.gems += g.val; pcGain(g.val);
         G.press = Math.min(1, G.press + g.val * 0.035);
         if (g.lure) { addText(g.x - 20, g.y - 20, LT('ftLureGem'), C.gold); G.shake = Math.max(G.shake, 3); }
         addParts(g.x, g.y, GEM_COLOR[g.type], g.lure ? 16 : 7, 110);
@@ -2985,8 +3003,8 @@
     }
     $('hud-ind').style.left = `calc(${(ratio * 100).toFixed(1)}% - ${(ratio * 8).toFixed(1)}px)`;
     const pb = $('btn-pulse');
-    pb.classList.toggle('cooldown', G.pulseCd > 0);
-    $('pulse-label').textContent = G.pulseCd > 0 ? LT('charge', { s: G.pulseCd.toFixed(1) }) : LT('pulse');
+    pb.classList.toggle('cooldown', G.pulseCd > 0 || G.pc <= 0);
+    $('pulse-label').textContent = G.pc > 0 ? LT('pulse') + ' ×' + G.pc : '💎 ' + Math.ceil(P.pcNeed - G.pcF);
   }
 
   // ===== 렌더링 =====
@@ -4122,7 +4140,7 @@
     hazIcon(tr.x, y0 - 16, 'elec', tr.on || warm);
     if (tr.lit > 0) { // v0.9 손전등이 닿으면 끄는 방법 안내
       ctx.save();
-      const ready = G.pulseCd <= 0;
+      const ready = G.pulseCd <= 0 && G.pc > 0;
       const txt = ready ? LT(TOUCH ? 'trapT' : 'trapK') : LT('trapC');
       ctx.globalAlpha = Math.min(1, tr.lit * 3);
       ctx.font = '900 15px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
@@ -4780,7 +4798,7 @@
   $('pause-home-btn').onclick = goLobby;
 
   // 로비 배경용 초기 상태 (실제 값 0부터)
-  FL.ch = {}; if (!FL.tip) { FL.tip = 1; setTimeout(() => { if (mode === 'play') addText(P.x - 80, P.y - 60, LT('tapPulse'), C.light); }, 700); } Object.assign(G, { maxChain: 0, parries: 0, elapsed: 0, camX: -VW * CAM_L, camY: CAM_Y, darkX: -300, gems: 0, kills: 0, disarms: 0, shake: 0, portalOpen: false, pulseWave: 0, pulseCd: 0 });
+  FL.ch = {}; if (!FL.tip) { FL.tip = 1; setTimeout(() => { if (mode === 'play') addText(P.x - 80, P.y - 60, LT('gemCharge'), C.light); }, 700); } Object.assign(G, { pc: 1, pcF: 0, pcMsgT: 0, pulses: 0, maxChain: 0, parries: 0, elapsed: 0, camX: -VW * CAM_L, camY: CAM_Y, darkX: -300, gems: 0, kills: 0, disarms: 0, shake: 0, portalOpen: false, pulseWave: 0, pulseCd: 0 });
   Object.assign(P, { x: 0, y: MID_Y, vx: 0, vy: 0, r: 11, visR: 17, aim: 0, lampLen: 300, lampSpread: 0.33, shield: 0, slowAura: false });
 
   showMap(-1);
