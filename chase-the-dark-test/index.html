@@ -177,6 +177,8 @@
   /* v4.3 세로: 패드는 게임 화면 위에 반투명으로, 배너는 화면 맨 아래, 지도는 높이에 맞춰 크게(좌우로 밀어 보기) */
   body.portrait .pad { background: transparent; border: none !important; }
   body.portrait .pad canvas { opacity: 0.78; }
+  body.portrait:not(.playing) .pad { display: none; }
+  body.pads .retry-hint { display: none; }
   body.portrait #fake-ban { position: fixed; z-index: 70; }
   body.portrait #map-ov { justify-content: flex-start; overflow-x: auto; overflow-y: hidden; padding: 0; }
   body.portrait #map-svg { inset: auto; left: 0; top: 118px; height: calc(100dvh - 118px - 56px); width: calc((100dvh - 118px - 56px) * 16 / 9); }
@@ -369,7 +371,7 @@
       <svg id="map-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="map-top">
         <button id="map-back" class="map-btn hidden" data-t="mapBack">← 전체 지도</button>
-        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.3</small></div>
+        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.4</small></div>
         <span id="map-avg" class="map-chip hidden">★ 0</span>
         <span id="map-gems" class="map-chip">💎 0</span>
         <button id="daily-btn" class="map-btn" data-t="daily">⚡ 일일 도전</button>
@@ -391,7 +393,7 @@
 
     <div id="menu-ov" class="overlay hidden">
       <button id="shop-close" class="map-btn shop-close" data-t="toMap">← 지도로</button>
-      <div class="badge">v4.3 · <span data-t="shopT">강화·설정</span></div>
+      <div class="badge">v4.4 · <span data-t="shopT">강화·설정</span></div>
       <h1>CHASE THE DARK</h1><div class="subtitle" data-t="subTitle">어둠의 추격</div>
       <p class="sub" data-t="sub">어둠의 그림자가 쫓아와요. 몬스터를 함정으로 유인하고, 손전등으로 톱날을 끄고, 탈출 포털까지 달리세요.</p>
       <div class="legend">
@@ -402,7 +404,7 @@
       </div>
       <div class="menu-info"><span data-t="gemsOwned">보유 보석</span> <strong id="menu-gems" style="color:#ffc93c;">0</strong> 💎 · <span data-t="ctrlInfo">이동: 드래그/WASD · 조준: 마우스 또는 두 번째 손가락 · 빛 파동 SPACE · 레이더 R</span></div>
       <div id="menu-best" class="menu-best">최고 기록 없음</div>
-      <div class="vol-row"><label><span data-t="bgm">🎵 배경음</span> <input type="range" min="0" max="100" class="vol-m"></label><label><span data-t="sfx">🔊 효과음</span> <input type="range" min="0" max="100" class="vol-s"></label><button class="np-btn" title="다음 곡" data-tt="nextSong">⏭</button><span class="np now-playing"></span><button class="np-btn parry-btn" type="button">반격</button></div>
+      <div class="vol-row"><label><span data-t="bgm">🎵 배경음</span> <input type="range" min="0" max="100" class="vol-m"></label><label><span data-t="sfx">🔊 효과음</span> <input type="range" min="0" max="100" class="vol-s"></label><button class="np-btn" title="다음 곡" data-tt="nextSong">⏭</button><span class="np now-playing"></span><button class="np-btn parry-btn" type="button">반격</button><button class="np-btn vib-btn" type="button">진동</button></div>
       <div class="lang-row"><label><span data-t="lang">🌐 언어</span><select id="lang-sel" aria-label="Language"></select></label></div>
       <div class="upg-row">
         <div class="upg-box"><h4 data-t="uSpd">👟 이동 속도</h4><p id="u-spd-txt">Lv.1</p><button id="u-spd-btn" class="upg-btn">강화</button></div>
@@ -456,7 +458,7 @@
       <div class="badge">PAUSED</div>
       <h1 style="font-size:clamp(22px,5vh,36px);" data-t="pausedH">일시 정지</h1>
       <p class="sub" id="pause-desc">잠깐 숨 고르기</p>
-      <div class="vol-row"><label><span data-t="bgm">🎵 배경음</span> <input type="range" min="0" max="100" class="vol-m"></label><label><span data-t="sfx">🔊 효과음</span> <input type="range" min="0" max="100" class="vol-s"></label><button class="np-btn" title="다음 곡" data-tt="nextSong">⏭</button><span class="np now-playing"></span><button class="np-btn parry-btn" type="button">반격</button></div>
+      <div class="vol-row"><label><span data-t="bgm">🎵 배경음</span> <input type="range" min="0" max="100" class="vol-m"></label><label><span data-t="sfx">🔊 효과음</span> <input type="range" min="0" max="100" class="vol-s"></label><button class="np-btn" title="다음 곡" data-tt="nextSong">⏭</button><span class="np now-playing"></span><button class="np-btn parry-btn" type="button">반격</button><button class="np-btn vib-btn" type="button">진동</button></div>
       <div class="btns">
         <button id="resume-btn" class="btn-go" data-t="resume">▶ 계속하기</button>
         <button id="restart-btn" class="btn-sub" data-t="restart">↻ 다시 시작</button>
@@ -505,6 +507,7 @@
   Object.assign(TT, {"padTap":["Tap = light pulse","탭 = 빛 파동","タップ＝光の波動","轻点 = 光波","輕點 = 光波","Tippen = Lichtpuls","Toucher = onde","Toca = pulso","Тап = вспышка","Toque = pulso","Ketuk = pulsa"]});
   Object.assign(TT, {"gemCharge":["Gems charge the light pulse ⚡ · Tap to knock monsters into traps and the dark","보석을 모으면 빛 파동이 충전돼요 ⚡ · 탭해서 몬스터를 함정과 어둠으로 날려요","宝石を集めると光の波動がチャージ ⚡・タップでモンスターを罠と闇へ","收集宝石为光波充能 ⚡ · 点击把怪物打进陷阱和黑暗","收集寶石為光波充能 ⚡ · 點擊把怪物打進陷阱和黑暗","Edelsteine laden den Lichtpuls ⚡ · Tippen schleudert Monster in Fallen und Dunkelheit","Les gemmes chargent l’onde ⚡ · Touche pour projeter les monstres dans les pièges et l’ombre","Las gemas cargan el pulso ⚡ · Toca para lanzar monstruos a trampas y oscuridad","Самоцветы заряжают вспышку ⚡ · Тап — отбрось монстров в ловушки и тьму","Gemas carregam o pulso ⚡ · Toque para jogar monstros em armadilhas e na escuridão","Permata mengisi pulsa cahaya ⚡ · Ketuk untuk melempar monster ke jebakan dan gelap"]});
   Object.assign(TT, {"adNoLoad":["Couldn't load the ad. Please try again later.","광고를 불러올 수 없어요. 잠시 후 다시 해 주세요.","広告を読み込めませんでした。しばらくしてからもう一度どうぞ。","无法加载广告，请稍后再试。","無法載入廣告，請稍後再試。","Werbung konnte nicht geladen werden. Bitte später erneut versuchen.","Impossible de charger la pub. Réessaie plus tard.","No se pudo cargar el anuncio. Inténtalo más tarde.","Не удалось загрузить рекламу. Попробуй позже.","Não foi possível carregar o anúncio. Tente mais tarde.","Iklan tidak dapat dimuat. Coba lagi nanti."]});
+  Object.assign(TT, {"vibr":["Vibration","진동","バイブ","振动","震動","Vibration","Vibration","Vibración","Вибрация","Vibração","Getar"]});
   const I18N = {};
   LANGS.forEach(([c], i) => { const o = I18N[c] = {}; for (const k in TT) o[k] = TT[k][i]; o.shopT = o.shop.replace(/^\S+\s*/, ''); });
   for (const k in I18N.fr) I18N.fr[k] = I18N.fr[k].replace(/ ([!?:;»])/g, '\u202f$1');
@@ -619,7 +622,7 @@
     const pb = bottom ? Math.min(84, PD.h * 0.42) : Math.min(84, PD.w * 0.5);
     if (padR) padR.style.setProperty && padR.style.setProperty('--pb', Math.round(Math.max(56, pb)) + 'px');
   }
-  const padRest = (side) => PD.bottom ? { x: PD.w * (side === 'L' ? 0.42 : 0.38), y: PD.h * 0.55 } : { x: PD.w / 2, y: PD.h * 0.64 };
+  const padRest = (side) => PD.bottom ? { x: PD.w * 0.5, y: PD.h * 0.55 } : { x: PD.w / 2, y: PD.h * 0.64 };
   function padLocal(el, e) { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   function padDown(side, e) {
     ensureAudio();
@@ -739,8 +742,8 @@
     // 이름표
     c.globalAlpha = (playing ? 1 : 0.45) * (S.on ? 0.5 : 0.85);
     c.fillStyle = '#cbd5e1'; c.font = '800 13px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif'; c.textBaseline = 'alphabetic';
-    c.fillText(LT(side === 'L' ? 'padMove' : 'padAim'), rest.x, Math.min(PD.h - 14, rest.y + R + 30), R * 2.6);
-    if (side === 'R') { c.font = '700 10px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif'; c.fillStyle = '#94a3b8'; c.fillText(LT('padTap'), rest.x, Math.min(PD.h - 2, rest.y + R + 45), R * 2.6); }
+    if (!(document.body && document.body.classList && document.body.classList.contains('portrait') && save.adRuns > 3)) c.fillText(LT(side === 'L' ? 'padMove' : 'padAim'), rest.x, Math.min(PD.h - 14, rest.y + R + 30), R * 2.6);
+    if (side === 'R' && !(document.body && document.body.classList && document.body.classList.contains('portrait') && save.adRuns > 3)) { c.font = '700 10px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif'; c.fillStyle = '#94a3b8'; c.fillText(LT('padTap'), rest.x, Math.min(PD.h - 2, rest.y + R + 45), R * 2.6); }
     c.restore();
   }
   function drawPads() {
@@ -1556,7 +1559,7 @@
     $('map-avg').classList.toggle('hidden', w < 0);
     $('map-avg').textContent = LT('avg', { a: fmtAvg(avg) }) + (w >= 0 ? ' · ' + (promoted(w) ? LT('promoDone', { n: worldStars(w) }) : LT('promoStar', { n: worldStars(w) })) : '');
     const wb = $('ward-btn'); if (wb) wb.classList.toggle('dot', !!save.wardNew);
-    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.3</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
+    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.4</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
     const n = w < 0 ? nextStage() : nextInWorld(w);
     const pb = $('play-btn');
     pb.classList.toggle('hidden', !n);
@@ -2158,8 +2161,8 @@
   };
   const SHOW_FPS = /[?&]fps/.test((typeof location !== 'undefined' && location.search) || '');
   function killMonster(m, idx) {
-    FX.kills++; let k = FX.kills;
-    if (m.fcid) { const n = FL.ch[m.fcid] = (FL.ch[m.fcid] || 0) + 1; k = Math.max(k, n); G.maxChain = Math.max(G.maxChain || 0, n); G.hitStop = Math.max(G.hitStop, 0.05 + 0.015 * Math.min(n, 6)); vib(n >= 2 ? 20 : 10); }
+    FX.kills++; let k = FX.kills; vib(20);
+    if (m.fcid) { const n = FL.ch[m.fcid] = (FL.ch[m.fcid] || 0) + 1; k = Math.max(k, n); G.maxChain = Math.max(G.maxChain || 0, n); G.hitStop = Math.max(G.hitStop, 0.05 + 0.015 * Math.min(n, 6)); }
     G.kills++;
     const cnt = P.trapAmp >= 2 ? 6 : P.trapAmp ? 4 : 2;
     for (let i = 0; i < cnt; i++) gems.push(mkGem(m.x + (Math.random() - 0.5) * 28, clampY(m.y + (Math.random() - 0.5) * 28), 1, 'cyan'));
@@ -2200,7 +2203,9 @@
   // v3.6 날리기: 날아가는 동안은 나를 해치지 않고, 함정·어둠에 닿으면 처치, 다른 몬스터와 부딪히면 그 몬스터도 날아가요(연쇄)
   const FL = { cid: 0, ch: {}, FR: 1.7 };
   let PARRY_ON = true; try { PARRY_ON = localStorage.getItem('ctd_parry') !== '0'; } catch (e) {}
-  function vib(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+  let VIB_ON = true; try { VIB_ON = localStorage.getItem('ctd_vib') !== '0'; } catch (e) {}
+  let vibT = -1e9;
+  function vib(ms) { if (!VIB_ON) return; const t = performance.now(); if (t - vibT < 150) return; vibT = t; try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
   function flingM(m, vx, vy, cid) { m.fvx = vx; m.fvy = vy; m.fcid = cid; m.ftr = 0.4; m.stun = 0; m.tele = 0; m.fuse = 0; }
   function flyStep(m, sim) { // true = 어둠에 빠짐
     m.x += m.fvx * sim; m.y += m.fvy * sim; const f = Math.exp(-FL.FR * sim); m.fvx *= f; m.fvy *= f; if (m.ftr > 0) m.ftr -= sim;
@@ -2243,7 +2248,7 @@
       const dx = m.x - P.x, dy = m.y - P.y, d = Math.hypot(dx, dy) || 1;
       flingM(m, dx / d * 820, dy / d * 820 * 0.8, ++FL.cid); m.parried = 1;
       G.pulseCd = 0; G.hitStop = Math.max(G.hitStop, 0.13); G.shake = Math.max(G.shake, 8); G.parries = (G.parries || 0) + 1;
-      rings.push({ x: m.x, y: m.y, r: 40, life: 0.35, c: C.gold }); addText(m.x - 24, m.y - 34, LT('ftParry'), C.gold); SND.pulse(); vib(30);
+      rings.push({ x: m.x, y: m.y, r: 40, life: 0.35, c: C.gold }); addText(m.x - 24, m.y - 34, LT('ftParry'), C.gold); SND.pulse(); vib(20);
       return true;
     }
     return false;
@@ -2360,7 +2365,7 @@
     const ck = CAUSES[cause] ? cause : 'dark';
     G.death = { name: LT('c_' + ck), tip: LT('t_' + ck), src: src || { x: P.x, y: P.y } };
     G.deathT = DEATH_T;
-    mode = 'dying';
+    mode = 'dying'; vibT = -1e9; vib(40);
     resetJoy();
     G.shake = 9;
     addParts(P.x, P.y, C.me, 22, 220);
@@ -2973,7 +2978,7 @@
         g.y += Math.sin(a) * 520 * dt;
       }
       if (d < P.visR + g.r + 4) {
-        G.gems += g.val; pcGain(g.val);
+        G.gems += g.val; pcGain(g.val); vib(10);
         G.press = Math.min(1, G.press + g.val * 0.035);
         if (g.lure) { addText(g.x - 20, g.y - 20, LT('ftLureGem'), C.gold); G.shake = Math.max(G.shake, 3); }
         addParts(g.x, g.y, GEM_COLOR[g.type], g.lure ? 16 : 7, 110);
@@ -4796,7 +4801,9 @@
   $('buy-basic').onclick = () => iapBuy('basic');
   $('buy-up').onclick = () => iapBuy('upgrade');
   $('privacy-btn').onclick = () => { const A = ADS(); if (A && A.showPrivacyOptions) A.showPrivacyOptions(); };
-  function refreshParry() { ((document.querySelectorAll && document.querySelectorAll('.parry-btn')) || []).forEach(b => { b.textContent = '🛡 ' + LT('parry') + ': ' + (PARRY_ON ? LT('on') : LT('off')); b.title = LT('parryHint'); }); }
+  function refreshVib() { ((document.querySelectorAll && document.querySelectorAll('.vib-btn')) || []).forEach(b => { b.textContent = '📳 ' + LT('vibr') + ': ' + (VIB_ON ? LT('on') : LT('off')); }); }
+  ((document.querySelectorAll && document.querySelectorAll('.vib-btn')) || []).forEach(b => { b.onclick = () => { VIB_ON = !VIB_ON; try { localStorage.setItem('ctd_vib', VIB_ON ? '1' : '0'); } catch (e) {} refreshVib(); if (VIB_ON) vib(20); }; });
+  function refreshParry() { refreshVib(); ((document.querySelectorAll && document.querySelectorAll('.parry-btn')) || []).forEach(b => { b.textContent = '🛡 ' + LT('parry') + ': ' + (PARRY_ON ? LT('on') : LT('off')); b.title = LT('parryHint'); }); }
   ((document.querySelectorAll && document.querySelectorAll('.parry-btn')) || []).forEach(b => { b.onclick = () => { PARRY_ON = !PARRY_ON; try { localStorage.setItem('ctd_parry', PARRY_ON ? '1' : '0'); } catch (e) {} refreshParry(); }; });
   refreshParry(); if (typeof window !== 'undefined') window.__refreshParry = refreshParry;
   $('lic-btn').onclick = () => { $('lic-ov').classList.remove('hidden'); fitSoon(); };
