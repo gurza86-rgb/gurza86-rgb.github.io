@@ -2466,18 +2466,18 @@ $('menu2').onclick=()=>{EK=0;ERES=0;toMenu()};
 /* ---- v2.21 shop ---- */
 const SHOP_P={premium:'$4.99',basic:'$2.99',premium_upgrade:'$2.00',hard:'$1.99'};
 function owns(){const T=window.TBShop,o=T&&T.owned?T.owned():(!window.TB_RELEASE&&ALL?testEnt():{});return o||{}}
-function openShop(){const o=owns(),T=window.TBShop,pr=k=>(T&&T.price&&T.price(k))||SHOP_P[k],prem=o.premium||o.premium_upgrade;
+function openShop(){if(!IAP())return;const o=owns(),T=window.TBShop,pr=k=>(T&&T.price&&T.price(k))||SHOP_P[k],prem=o.premium||o.premium_upgrade;
   const row=(k,name,desc,show,has)=>show?`<div class="shrow"><div><b>${name}</b><small>${desc}</small></div>${has?`<span class="own">${tr('owned')}</span>`:`<button class="btn sub" data-buy="${k}">${pr(k)}</button>`}</div>`:'';
   $('shopL').innerHTML=row('premium',tr('premium'),tr('premiumD'),!o.basic||prem,prem)+row('premium_upgrade',tr('upgrade'),tr('premiumD'),o.basic&&!prem,false)+row('basic',tr('basic'),tr('basicD'),true,o.basic||prem)+row('hard',tr('hardPack'),tr('hardPackD'),true,o.hard||prem)+
     (T&&T.privacyRequired&&T.privacyRequired()?`<button class="btn sub" id="shPriv">${tr('adPrivacy')}</button>`:'');
   $('shop').hidden=false;const pv=$('shPriv');if(pv)pv.onclick=()=>T.privacyOptions()}
 function shopDone(r){if(r==='ok'){JUICE.sfx('win');openShop();showWorlds()}else if(r!=='cancel')mtoast(tr('buyFail'))}
-$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const k=b.dataset.buy,T=window.TBShop;
+$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b||!IAP())return;const k=b.dataset.buy,T=window.TBShop;
   if(T){b.disabled=true;Promise.resolve(T.buy(k)).then(shopDone,()=>shopDone('fail')).then(()=>{b.disabled=false});return}
   if(window.TB_RELEASE||!ALL){mtoast(tr('appOnly'));return}
   const o=testEnt();o[k]=1;localStorage.setItem('tb_testent',JSON.stringify(o));window.TB_ENT={noAds:true,premium:!!(o.premium||o.premium_upgrade)};shopDone('ok')});
 $('shopX').onclick=()=>{$('shop').hidden=true};
-$('shopR').onclick=()=>{const T=window.TBShop;if(T){Promise.resolve(T.restore()).then(()=>{openShop();showWorlds()})}else if(!window.TB_RELEASE&&ALL){localStorage.removeItem('tb_testent');window.TB_ENT={noAds:false,premium:false};openShop();showWorlds()}};
+$('shopR').onclick=()=>{if(!IAP())return;const T=window.TBShop;if(T){Promise.resolve(T.restore()).then(()=>{openShop();showWorlds()})}else if(!window.TB_RELEASE&&ALL){localStorage.removeItem('tb_testent');window.TB_ENT={noAds:false,premium:false};openShop();showWorlds()}};
 window.TB_onEnt=()=>{goldSync();if($('mapv')&&!$('mapv').hidden&&$('mapv').dataset.v==='w')showWorlds();if(!$('shop').hidden)openShop()};
 
 
@@ -2487,7 +2487,7 @@ function TNTF(){return [.85,1.3,1.7,2.1,2.5][FT()]*(HARD&&!EK?.5:1)}
 var HARD=0;function hk(id){return HARD&&!EK?id+'h':id} /* v2.40 hard mode */
 function vib(p,f){if(window.__vibOff||!navigator.vibrate||Q.has('bot'))return;const n=performance.now();if(!f&&n-(vib.t||0)<150)return;vib.t=n;try{navigator.vibrate(p)}catch(e){}} /* v2.47 light haptics */
 /* ---- v2.27 endless front-line cap + upgrade reset ---- */
-var TBV='v2.52';function IAP(){return !window.TB_RELEASE||window.TB_IAP===true} /* v2.52 purchases switch: app builds sell nothing unless TB_IAP=on */
+var TBV='v2.53';function IAP(){return !window.TB_RELEASE||window.TB_IAP===true} /* v2.52 purchases switch: app builds sell nothing unless TB_IAP=on */
 var EASE_S={'W03-S06':{gim:{k:'thief',share:.07},dev:{k:'spin',n:1},er:.7,sv:[{at:12.5,rows:4},{at:22.5,rows:7}]},
  'W03-S08':{gim:[{k:'thief',share:.06},{k:'dash',share:.15,from:4}],er:.8,sv:[{at:11.5,rows:4},{at:21.5,rows:7}]},
  'W07-S06':{er:.7,sv:[{at:12.5,rows:5},{at:22.5,rows:8}]}};var FR=0,PA=0;
