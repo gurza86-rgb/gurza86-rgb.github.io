@@ -1547,7 +1547,7 @@ function explode(x,y,r,d){ // rocket / mortar blast: splash damage to swarm and 
   for(const e of EN)if(e.on&&e.sh>0&&Math.hypot(e.x-x,e.y-y)<r+30)shieldBreak(e); // blasts smash shields
   JUICE.burst(x,y,{n:18,colors:FIRE,speed:300,life:.4,size:8,gravity:-60});
   JUICE.burst(x,y,{n:8,colors:SMOKE,speed:120,life:.9,size:12,gravity:-80});
-  JUICE.ring(x,y,r,'#ffd23f');JUICE.shake(.22,140);JUICE.sfx('boom');vib(25);
+  JUICE.ring(x,y,r,'#ffd23f');JUICE.shake(.22,140);JUICE.sfx('boom');vib(20);
   for(const e of EN)if(e.on&&Math.hypot(e.x-x,e.y-y)<r+KIND[e.kind].r)hitEnemy(e,d);
   for(const c of CR)if(c.on&&Math.abs(c.x-x)<r+22&&Math.abs(c.y+10-y)<r)hitCrate(c,d);
   if(BOSS.on&&d<99&&Math.hypot(BOSS.x-x,BOSS.y-y)<r+BOSS.d.r)bossHit(d);
@@ -1703,7 +1703,7 @@ function hitCrate(c,dmg){
   c.hpNow-=dmg;c.hitT=.06;c.sq=.12;
   if(c.hpNow>0){if(Math.random()<.35)JUICE.hit(c.x+(Math.random()-.5)*30,c.y+18);return}
   c.on=false;if(c.pair)for(const o of CR)if(o!==c&&o.pair===c.pair&&o.on){o.on=false;JUICE.burst(o.x,o.y,{n:14,colors:['#ccc','#fff'],speed:160,life:.45,size:6,gravity:0});JUICE.pop(o.x,o.y-20,tr('gone'),{color:'#aaa',size:16,life:.6})}
-  if(!crates)firstCrateT=t;crates++;prog.mul3++;JUICE.gate(c.x,c.y,true);JUICE.sfx('crate');JUICE.shake(.3,180);JUICE.hitstop(40);
+  if(!crates)firstCrateT=t;crates++;prog.mul3++;JUICE.gate(c.x,c.y,true);JUICE.sfx('crate');vib(10);JUICE.shake(.3,180);JUICE.hitstop(40);
   JUICE.burst(c.x,c.y+20,{n:26,colors:['#b07a42','#8a5a2e','#d9a566','#ffd23f'],speed:380,life:.8,size:8,shape:'square',gravity:700});
   if(c.kind==='mystery'){const opts=noGrow()?['rapid','power','rapid','power']:['add','mul','rapid','power'];c.kind=opts[Math.floor(rP()*4)];c.v=c.kind==='add'?3+Math.floor(rP()*4):2;JUICE.pop(c.x,c.y-30,'?? '+crateLabel(c),{color:'#ffd23f',size:22,life:1})}
   if(c.kind==='add')grow(c.v,tr('squadN',{n:c.v}));
@@ -1722,7 +1722,7 @@ function hurt(e){if(army<=0){e.on=false;return}
   if(shieldT>0){e.on=false;pops++;JUICE.burst(e.x,e.y,{n:8,colors:['#7ee0ff','#fff'],speed:220,life:.4,size:5,gravity:0});JUICE.sfx('hit');hud();return}
   const lost=Math.min(army,lose(KIND[e.kind].cost));army-=lost;e.on=false;
   JUICE.burst(e.x,e.y,{n:10,colors:['#7a9a48','#fff','#ffd23f'],speed:200,life:.4,size:5,gravity:400});
-  JUICE.shake(e.kind==='brute'?.5:.18,160);JUICE.sfx('bad');combo=0;formation();hud();
+  JUICE.shake(e.kind==='brute'?.5:.18,160);JUICE.sfx('bad');vib(20);combo=0;formation();hud();
   if(army<=0&&!endT){endT=t+.7;JUICE.flash('#ff4f6d',200)}
 }
 
@@ -1787,7 +1787,7 @@ function bossUpdate(dt){if(!STAGE.boss)return;const d=SG.boss;shellsUpdate(dt);
   if(!BOSS.on){if(t>=(Q.has('bossat')?+Q.get('bossat'):d.at)&&!BOSS.done)bossStart();return} // ?bossat=N: dev shortcut to the fight
   if(BOSS.dying){BOSS.dying-=dt;BOSS.sq=.1*Math.sin(t*40);const d=BOSS.d,k=1-BOSS.dying/1.6; // the body crumbles: chunks keep breaking off while it sinks, then the last of it bursts into a heap
     if((BOSS.dbT-=dt)<=0){BOSS.dbT=.12;debris(BOSS.x+(Math.random()-.5)*d.r*1.6,BOSS.y+d.size*(.1+.4*k),5,14,9,18,300,bossMat());JUICE.shake(.25,90);JUICE.sfx('hit')}
-    if(BOSS.dying<=0){debris(BOSS.x,BOSS.y+d.size*.4,26,14,10,20,420,bossMat());JUICE.shake(.9,400);JUICE.sfx('boom');vib(120,1);BOSS.on=false;BOSS.done=1;endT=t+2.2}return}
+    if(BOSS.dying<=0){debris(BOSS.x,BOSS.y+d.size*.4,26,14,10,20,420,bossMat());JUICE.shake(.9,400);JUICE.sfx('boom');vib(40,1);BOSS.on=false;BOSS.done=1;endT=t+2.2}return}
   const sp=BOSS.ph===2?1.35:1;if(BOSS.safe>0)BOSS.safe-=dt;if(BOSS.weak>0)BOSS.weak-=dt;if(BOSS.hitT>0)BOSS.hitT-=dt;if(BOSS.sq>0)BOSS.sq=Math.max(0,BOSS.sq-dt*.6);
   if(BOSS.jam>0)BOSS.jam-=dt;if(bossParts(dt,sp))return;
   BOSS.tm-=dt*sp;
@@ -2142,7 +2142,7 @@ function stats(){const f=frames.slice(5);if(!f.length)return{avg:0,low1:0};const
 function finish(){
   if(EK&&army>0){endlessNext();return} /* v2.20 endless: next section, no result screen, no ads */
   mode='result';const st=stats(),win=army>0;ERES=EK;SAVE.p=(SAVE.p||0)+1;if(!EK&&/^W0/.test(SG.id)){SAVE.n=SAVE.n||{};SAVE.n[SG.id]=(SAVE.n[SG.id]||0)+1;SAVE.fl=SAVE.fl||{};SAVE.fl[hk(SG.id)]=win?0:Math.min(99,(SAVE.fl[hk(SG.id)]||0)+1)}const firstClr=win&&!EK&&/^W0[1-8]-S/.test(SG.id)&&!SAVE.c[hk(SG.id)];SAVE.f=SAVE.f||{};if(/^W0/.test(SG.id)&&!EK){if(win)delete SAVE.f[SG.id];else SAVE.f[SG.id]=(SAVE.f[SG.id]||0)+1;saveProg()} /* v2.42: keep fail counts (TNT help) after the app closes */$('quest').hidden=true;
-  JUICE.sfx(win?'win':'lose');vib(win?[40,60,40]:200,1);if(win)JUICE.burst(W/2,H*.35,{n:50,colors:['#ffd23f','#ff4fd8','#7ef9ff','#7be05a'],speed:420,life:1.1,size:8,shape:'star',gravity:350});
+  JUICE.sfx(win?'win':'lose');vib(win?[40,60,40]:40,1);if(win)JUICE.burst(W/2,H*.35,{n:50,colors:['#ffd23f','#ff4fd8','#7ef9ff','#7be05a'],speed:420,life:1.1,size:8,shape:'star',gravity:350});
   $('resT').textContent=STAGE.boss?(win?(STAGE.boss==='final'?tr('worldClear'):tr('bossWin')):tr('lose')):win?tr('win'):tr('lose');
   $('resS').innerHTML=`${tr('r_time')}<b>${Math.min(t,99).toFixed(1)}s</b><br>${tr('r_pops')}<b>${pops}</b><br>${tr('r_crates')}<b>${crates}/${CR.length}</b><br>${tr('r_peak')}<b>${peak}</b><br>${tr('r_weapon')}<b>${gunName(gun)} · ${ammoName(ammo)} ×${shots}</b><br>${tr('r_quests')}<b>${questI}/${QUESTS.length}</b><br>${tr('r_combo')}<b>x${bestCombo}</b><br>${tr('r_score')}<b>${score}</b>${RANK.n>0?`<br>${tr('r_rank')}<b>${tr('r_troops',{n:rankSaved})}</b>`:''}<br>Avg fps<b>${st.avg.toFixed(0)}</b><br>1% low fps<b>${st.low1.toFixed(0)}</b>`;
   const rk0=rankNow(),nS=recordRun(SG.id,win,score),rk1=rankNow();if(nS>=0)$('resS').insertAdjacentHTML('afterbegin',resultStars(nS)+`${tr('r_target')}<b>${targetScore(SG.id)}</b><br>`);
@@ -2376,7 +2376,7 @@ P.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=+
 sndUi();
 P.addEventListener('click',e=>{const k=e.target.dataset.snd;if(k){SND[k]=SND[k]?0:1;if(k==='mus')SND.musSet=1;sndUi()}});
 P.addEventListener('click',e=>{const n=+e.target.dataset.n;if(!n)return;S.start=n;P.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))});
-$('gear').onclick=()=>{P.hidden=!P.hidden;const T=window.TBShop;$('pAd').hidden=!(T&&T.privacyRequired&&T.privacyRequired());$('pVer').textContent=tr('version')+' '+(window.TB_APPVER||TBV)};$('pAd').onclick=()=>{const T=window.TBShop;if(T&&T.privacyOptions)T.privacyOptions()};$('pPriv').onclick=()=>{window.open('https://bareplay.github.io/toybox/privacy/','_blank')};$('pMail').onclick=()=>{location.href='mailto:bareplay.just@gmail.com?subject='+encodeURIComponent('Toybox Barrage '+TBV)};$('pLic').onclick=()=>{P.hidden=true;$('licB').click()}; /* v2.47 settings extras */
+$('gear').onclick=()=>{P.hidden=!P.hidden;const T=window.TBShop;$('pAd').hidden=!(T&&T.privacyRequired&&T.privacyRequired());$('pVer').textContent=tr('version')+' '+(window.TB_APPVER||TBV)};$('pAd').onclick=()=>{const T=window.TBShop;if(T&&T.privacyOptions)T.privacyOptions()};$('pPriv').onclick=()=>{window.open('https://bareplay.github.io/toybox/privacy/','_blank')};$('pMail').onclick=()=>{location.href='mailto:bareplaygames@gmail.com?subject='+encodeURIComponent('Toybox Barrage '+TBV)};$('pLic').onclick=()=>{P.hidden=true;$('licB').click()}; /* v2.47 settings extras */
 /* ---- language: phone language unless picked here (tb_lang) ---- */
 function applyLang(){document.documentElement.lang=LANG;document.title=tr('gameName');document.querySelectorAll('[data-t]').forEach(el=>el.innerHTML=tr(el.dataset.t));document.querySelector('#start h1').innerHTML=logoSvg();
   $('langL').textContent=tr('lang');const sel=$('langSel'),dev=pickLang(true);let cur='';try{cur=localStorage.getItem('tb_lang')||''}catch(e){}
@@ -2487,7 +2487,7 @@ function TNTF(){return [.85,1.3,1.7,2.1,2.5][FT()]*(HARD&&!EK?.5:1)}
 var HARD=0;function hk(id){return HARD&&!EK?id+'h':id} /* v2.40 hard mode */
 function vib(p,f){if(window.__vibOff||!navigator.vibrate||Q.has('bot'))return;const n=performance.now();if(!f&&n-(vib.t||0)<150)return;vib.t=n;try{navigator.vibrate(p)}catch(e){}} /* v2.47 light haptics */
 /* ---- v2.27 endless front-line cap + upgrade reset ---- */
-var TBV='v2.50';
+var TBV='v2.51';
 var EASE_S={'W03-S06':{gim:{k:'thief',share:.07},dev:{k:'spin',n:1},er:.7,sv:[{at:12.5,rows:4},{at:22.5,rows:7}]},
  'W03-S08':{gim:[{k:'thief',share:.06},{k:'dash',share:.15,from:4}],er:.8,sv:[{at:11.5,rows:4},{at:21.5,rows:7}]},
  'W07-S06':{er:.7,sv:[{at:12.5,rows:5},{at:22.5,rows:8}]}};var FR=0,PA=0;
