@@ -3,16 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Toybox">
-<meta name="theme-color" content="#1c150e">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<title>Toybox Barrage (test)</title>
+<title>Toybox Barrage Prototype</title>
 <meta name="claude:search" content="A playable mobile game prototype called Toybox Barrage: a chubby toy soldier and a growing squad auto-fire at clumps of wind-up toys piling up behind breakable toy-block barricades. Drag to move, shoot crates for more soldiers, bigger guns, pierce or blast ammo and extra shots, and double-tap to call an airstrike, tank, toy train or sandbag wall. Similar to crowd-shooter and horde-defense arcade games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,7 +186,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   <div class="ov" id="lic" hidden><h1 data-t="oss"></h1><div id="licL" class="shl"></div><div class="btns"><button class="btn" id="licX" data-t="close"></button></div></div>
   <div class="ov" id="tut" hidden><h1 data-t="howTo"></h1><p class="tutp" data-t="intro"></p><div class="btns"><button class="btn" id="tutGo" data-t="play"></button></div></div>   <div class="ov" id="pov" hidden><h1 data-t="paused"></h1><div class="btns"><button class="btn" id="resume" data-t="resume"></button><button class="btn sub" id="restart" data-t="restart"></button><button class="btn sub" id="menu2" data-t="menu"></button></div></div>
 </div>
-<style>#fps,#panel{display:none!important}</style><script>window.TB_RELEASE=true;window.TB_IAP=false;</script>
+<style>#fps,#panel{display:none!important}</style><script>window.TB_RELEASE=true;window.TB_IAP=false;try{localStorage.setItem('tb_shot1',"{\"c\": {\"W01-S01\": 1, \"W01-S02\": 1, \"W01-S03\": 1, \"W01-S04\": 1, \"W01-S05\": 1, \"W01-S06\": 1, \"W01-S07\": 1, \"W01-S08\": 1, \"W01-S09\": 1, \"W01-S10\": 1, \"W02-S01\": 1, \"W02-S02\": 1, \"W02-S03\": 1, \"W02-S04\": 1, \"W02-S05\": 1, \"W02-S06\": 1, \"W02-S07\": 1, \"W02-S08\": 1, \"W02-S09\": 1, \"W02-S10\": 1, \"W03-S01\": 1, \"W03-S02\": 1, \"W03-S03\": 1, \"W03-S04\": 1, \"W03-S05\": 1, \"W03-S06\": 1, \"W03-S07\": 1, \"W03-S08\": 1, \"W03-S09\": 1, \"W03-S10\": 1, \"W04-S01\": 1, \"W04-S02\": 1, \"W04-S03\": 1, \"W04-S04\": 1, \"W04-S05\": 1, \"W04-S06\": 1, \"W04-S07\": 1, \"W04-S08\": 1, \"W04-S09\": 1, \"W04-S10\": 1, \"W05-S01\": 1, \"W05-S02\": 1, \"W05-S03\": 1, \"W05-S04\": 1, \"W05-S05\": 1, \"W05-S06\": 1, \"W05-S07\": 1, \"W05-S08\": 1, \"W05-S09\": 1, \"W05-S10\": 1, \"W06-S01\": 1, \"W06-S02\": 1, \"W06-S03\": 1, \"W06-S04\": 1}, \"s\": {\"W01-S01\": 4, \"W01-S02\": 5, \"W01-S03\": 5, \"W01-S04\": 4, \"W01-S05\": 4, \"W01-S06\": 5, \"W01-S07\": 5, \"W01-S08\": 5, \"W01-S09\": 3, \"W01-S10\": 5, \"W02-S01\": 3, \"W02-S02\": 5, \"W02-S03\": 4, \"W02-S04\": 5, \"W02-S05\": 4, \"W02-S06\": 4, \"W02-S07\": 5, \"W02-S08\": 5, \"W02-S09\": 5, \"W02-S10\": 5, \"W03-S01\": 5, \"W03-S02\": 4, \"W03-S03\": 4, \"W03-S04\": 4, \"W03-S05\": 5, \"W03-S06\": 5, \"W03-S07\": 3, \"W03-S08\": 3, \"W03-S09\": 4, \"W03-S10\": 5, \"W04-S01\": 3, \"W04-S02\": 4, \"W04-S03\": 3, \"W04-S04\": 4, \"W04-S05\": 5, \"W04-S06\": 5, \"W04-S07\": 5, \"W04-S08\": 5, \"W04-S09\": 5, \"W04-S10\": 5, \"W05-S01\": 5, \"W05-S02\": 4, \"W05-S03\": 4, \"W05-S04\": 3, \"W05-S05\": 3, \"W05-S06\": 4, \"W05-S07\": 5, \"W05-S08\": 4, \"W05-S09\": 4, \"W05-S10\": 5, \"W06-S01\": 4, \"W06-S02\": 5, \"W06-S03\": 5, \"W06-S04\": 5}, \"tut\": 1, \"m\": 46}");localStorage.setItem('tb_snd',JSON.stringify({sfx:0,mus:0,vib:0}))}catch(e){}</script>
 <script>
 /* ---------- JUICE: game feel kit (particles, shake, hit-stop, pop numbers, synth sfx) ----------
    Game-agnostic. The game reports events (hit, kill, gate...) and JUICE decides how loud they feel.
@@ -2207,7 +2198,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)
 /* ---- v1.3/v1.4 map menu: world map (8 worlds) + stage maps (10 each), stars 0-5 and unlocks, saved in localStorage.
    Art comes from the v5 play-mat mockup (MENU_ART). Stars: score vs stage target score, 20/40/60/80/100% = 1-5.
    Target score is provisional (v1.5: expected toys x210 pts; combo sits at x10 so a toy is ~100 pts) - tune from playtests (window.__stats.score). ?unlockall opens everything. */
-const SAVE_K='tb_prog1',ALL=true;
+const SAVE_K='tb_shot1',ALL=Q.has('unlockall');
 let SAVE=(()=>{try{return JSON.parse(localStorage.getItem(SAVE_K))||{}}catch(e){return {}}})();SAVE.c=SAVE.c||{};SAVE.s=SAVE.s||{};
 const saveProg=()=>{try{localStorage.setItem(SAVE_K,JSON.stringify(SAVE))}catch(e){}};
 const sid=(w,s)=>`W${String(w).padStart(2,'0')}-S${String(s).padStart(2,'0')}`;
