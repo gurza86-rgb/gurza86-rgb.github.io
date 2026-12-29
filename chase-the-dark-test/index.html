@@ -164,6 +164,7 @@
   .rv-note, .ad-msg { font-size: 12px; color: #cbd5e1; margin: 6px 0; }
   .prem-box { margin-top: 10px; width: min(94vw, 620px); }
   .prem-box h3 { font-size: 15px; color: #ffc93c; margin-bottom: 6px; }
+  a.np-btn { display: inline-block; text-decoration: none; }
   .prem-box.noiap h3, .prem-box.noiap .prem-row, .prem-box.noiap #restore-btn { display: none; }
   .prem-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
   .prem-card { background: rgba(30,24,52,0.9); border: 1.5px solid rgba(168,85,247,0.4); border-radius: 12px; padding: 8px; }
@@ -419,7 +420,7 @@
           <div id="c-basic" class="prem-card"><h4>Basic <span id="pp-basic">$2.99</span></h4><p data-t="basicD">-</p><button id="buy-basic" class="upg-btn" data-t="buyB">구매</button></div>
           <div id="c-up" class="prem-card gold hidden"><h4><span data-t="upT">Premium으로</span> <span id="pp-up">$2.00</span></h4><p data-t="upD">-</p><button id="buy-up" class="upg-btn" data-t="buyB">구매</button></div>
         </div>
-        <div class="prem-foot"><button id="restore-btn" class="np-btn" data-t="restore">구매 복원</button> <button id="privacy-btn" class="np-btn hidden" data-t="privacyB">개인정보 선택</button> <button id="lic-btn" class="np-btn" data-t="licB">오픈소스 라이선스</button> <span id="iap-msg"></span></div>
+        <div class="prem-foot"><button id="restore-btn" class="np-btn" data-t="restore">구매 복원</button> <button id="privacy-btn" class="np-btn hidden" data-t="privacyB">개인정보 선택</button> <a id="pp-link" class="np-btn" href="https://bareplay.github.io/chase-the-dark/privacy/" target="_blank" rel="noopener" data-t="privPol">개인정보처리방침</a> <button id="lic-btn" class="np-btn" data-t="licB">오픈소스 라이선스</button> <span id="iap-msg"></span></div>
       </div>
     </div>
 
@@ -510,6 +511,7 @@
   Object.assign(TT, {"adNoLoad":["Couldn't load the ad. Please try again later.","광고를 불러올 수 없어요. 잠시 후 다시 해 주세요.","広告を読み込めませんでした。しばらくしてからもう一度どうぞ。","无法加载广告，请稍后再试。","無法載入廣告，請稍後再試。","Werbung konnte nicht geladen werden. Bitte später erneut versuchen.","Impossible de charger la pub. Réessaie plus tard.","No se pudo cargar el anuncio. Inténtalo más tarde.","Не удалось загрузить рекламу. Попробуй позже.","Não foi possível carregar o anúncio. Tente mais tarde.","Iklan tidak dapat dimuat. Coba lagi nanti."]});
   Object.assign(TT, {"vibr":["Vibration","진동","バイブ","振动","震動","Vibration","Vibration","Vibración","Вибрация","Vibração","Getar"]});
   Object.assign(TT, {"endLockN":["Endless mode opens after clearing all 80 stages.","무한 모드는 80스테이지를 모두 깨면 열려요.","エンドレスは全80ステージクリアで開放されます。","通关全部80关后开放无尽模式。","通關全部80關後開放無盡模式。","Der Endlosmodus öffnet sich nach allen 80 Stages.","Le mode sans fin s'ouvre après les 80 niveaux.","El modo infinito se abre al superar los 80 niveles.","Бесконечный режим откроется после всех 80 уровней.","O modo infinito abre ao concluir as 80 fases.","Mode tanpa akhir terbuka setelah 80 tahap selesai."]});
+  Object.assign(TT, {"privPol":["Privacy policy","개인정보처리방침","プライバシーポリシー","隐私政策","隱私權政策","Datenschutzerklärung","Politique de confidentialité","Política de privacidad","Политика конфиденциальности","Política de privacidade","Kebijakan privasi"]});
   const I18N = {};
   LANGS.forEach(([c], i) => { const o = I18N[c] = {}; for (const k in TT) o[k] = TT[k][i]; o.shopT = o.shop.replace(/^\S+\s*/, ''); });
   for (const k in I18N.fr) I18N.fr[k] = I18N.fr[k].replace(/ ([!?:;»])/g, '\u202f$1');
