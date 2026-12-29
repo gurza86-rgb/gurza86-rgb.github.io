@@ -164,6 +164,7 @@
   .rv-note, .ad-msg { font-size: 12px; color: #cbd5e1; margin: 6px 0; }
   .prem-box { margin-top: 10px; width: min(94vw, 620px); }
   .prem-box h3 { font-size: 15px; color: #ffc93c; margin-bottom: 6px; }
+  .prem-box.noiap h3, .prem-box.noiap .prem-row, .prem-box.noiap #restore-btn { display: none; }
   .prem-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
   .prem-card { background: rgba(30,24,52,0.9); border: 1.5px solid rgba(168,85,247,0.4); border-radius: 12px; padding: 8px; }
   .prem-card.gold { border-color: rgba(250,204,21,0.7); }
@@ -291,6 +292,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
+</head>
 <body>
 <div id="pad-l" class="pad"><canvas id="pad-lc"></canvas></div>
 <div id="pad-r" class="pad"><canvas id="pad-rc"></canvas></div>
@@ -371,7 +373,7 @@
       <svg id="map-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="map-top">
         <button id="map-back" class="map-btn hidden" data-t="mapBack">← 전체 지도</button>
-        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.4</small></div>
+        <div id="map-title" class="map-title">CHASE THE DARK<small>v4.5</small></div>
         <span id="map-avg" class="map-chip hidden">★ 0</span>
         <span id="map-gems" class="map-chip">💎 0</span>
         <button id="daily-btn" class="map-btn" data-t="daily">⚡ 일일 도전</button>
@@ -393,7 +395,7 @@
 
     <div id="menu-ov" class="overlay hidden">
       <button id="shop-close" class="map-btn shop-close" data-t="toMap">← 지도로</button>
-      <div class="badge">v4.4 · <span data-t="shopT">강화·설정</span></div>
+      <div class="badge">v4.5 · <span data-t="shopT">강화·설정</span></div>
       <h1>CHASE THE DARK</h1><div class="subtitle" data-t="subTitle">어둠의 추격</div>
       <p class="sub" data-t="sub">어둠의 그림자가 쫓아와요. 몬스터를 함정으로 유인하고, 손전등으로 톱날을 끄고, 탈출 포털까지 달리세요.</p>
       <div class="legend">
@@ -508,6 +510,7 @@
   Object.assign(TT, {"gemCharge":["Gems charge the light pulse ⚡ · Tap to knock monsters into traps and the dark","보석을 모으면 빛 파동이 충전돼요 ⚡ · 탭해서 몬스터를 함정과 어둠으로 날려요","宝石を集めると光の波動がチャージ ⚡・タップでモンスターを罠と闇へ","收集宝石为光波充能 ⚡ · 点击把怪物打进陷阱和黑暗","收集寶石為光波充能 ⚡ · 點擊把怪物打進陷阱和黑暗","Edelsteine laden den Lichtpuls ⚡ · Tippen schleudert Monster in Fallen und Dunkelheit","Les gemmes chargent l’onde ⚡ · Touche pour projeter les monstres dans les pièges et l’ombre","Las gemas cargan el pulso ⚡ · Toca para lanzar monstruos a trampas y oscuridad","Самоцветы заряжают вспышку ⚡ · Тап — отбрось монстров в ловушки и тьму","Gemas carregam o pulso ⚡ · Toque para jogar monstros em armadilhas e na escuridão","Permata mengisi pulsa cahaya ⚡ · Ketuk untuk melempar monster ke jebakan dan gelap"]});
   Object.assign(TT, {"adNoLoad":["Couldn't load the ad. Please try again later.","광고를 불러올 수 없어요. 잠시 후 다시 해 주세요.","広告を読み込めませんでした。しばらくしてからもう一度どうぞ。","无法加载广告，请稍后再试。","無法載入廣告，請稍後再試。","Werbung konnte nicht geladen werden. Bitte später erneut versuchen.","Impossible de charger la pub. Réessaie plus tard.","No se pudo cargar el anuncio. Inténtalo más tarde.","Не удалось загрузить рекламу. Попробуй позже.","Não foi possível carregar o anúncio. Tente mais tarde.","Iklan tidak dapat dimuat. Coba lagi nanti."]});
   Object.assign(TT, {"vibr":["Vibration","진동","バイブ","振动","震動","Vibration","Vibration","Vibración","Вибрация","Vibração","Getar"]});
+  Object.assign(TT, {"endLockN":["Endless mode opens after clearing all 80 stages.","무한 모드는 80스테이지를 모두 깨면 열려요.","エンドレスは全80ステージクリアで開放されます。","通关全部80关后开放无尽模式。","通關全部80關後開放無盡模式。","Der Endlosmodus öffnet sich nach allen 80 Stages.","Le mode sans fin s'ouvre après les 80 niveaux.","El modo infinito se abre al superar los 80 niveles.","Бесконечный режим откроется после всех 80 уровней.","O modo infinito abre ao concluir as 80 fases.","Mode tanpa akhir terbuka setelah 80 tahap selesai."]});
   const I18N = {};
   LANGS.forEach(([c], i) => { const o = I18N[c] = {}; for (const k in TT) o[k] = TT[k][i]; o.shopT = o.shop.replace(/^\S+\s*/, ''); });
   for (const k in I18N.fr) I18N.fr[k] = I18N.fr[k].replace(/ ([!?:;»])/g, '\u202f$1');
@@ -589,7 +592,7 @@
   const OLD_KEYS = ['ctd_v09_save', 'ctd_v08_save', 'ctd_v07_save'];
   // ===== v0.8 색 규칙: 위험=빨강/자홍·뾰족 / 보상=하늘·금색·동글 / 나·빛=노랑 / 포털=초록 =====
   const C = { haz: '#ff3b5c', hazHot: '#ff2d95', hazDark: '#1c050c', hazSoft: '#ff8095', gem: '#38e1ff', gemHi: '#e6fbff', gemDeep: '#0e7490', gold: '#ffc93c', goldHi: '#fff8d6', goldDeep: '#b45309', me: '#ffd84d', light: '#fff3b0', goal: '#4ade80' };
-  const TEST = location.hash === '#test';
+  const TEST = location.hash === '#test' && !(typeof window !== 'undefined' && !!window.CTD_RELEASE);
   const TOUCH = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
   const PADS = TOUCH || /pads/.test((location.search || '') + (location.hash || '')); // v1.2 양옆 조이스틱
   let rngL = Math.random, rngS = Math.random, rngD = Math.random, rngT = Math.random; // 지형 / 출현 / 능력 카드
@@ -797,7 +800,7 @@
     { // v4.1 보이는 폭은 화면 비율을 따라가요 (세로 폰: 좁고 크게). 높이(바닥 전체)는 그대로
       const pt = !!(BCL && BCL.contains('portrait'));
       W = Math.max(360, Math.min(1280, Math.round(H * bw / Math.max(1, bh))));
-      const fw = typeof location !== 'undefined' && location.hash === '#test' && /[?&]pw=(\d+)/.exec(location.search || ''); if (fw) W = +fw[1];
+      const fw = typeof location !== 'undefined' && location.hash === '#test' && !(typeof window !== 'undefined' && !!window.CTD_RELEASE) && /[?&]pw=(\d+)/.exec(location.search || ''); if (fw) W = +fw[1];
       VW = W / Z; CAM_L = W < 560 ? 0.2 : W < 800 ? 0.24 : 0.26;
       stageWrapper.style.maxWidth = stageWrapper.style.maxHeight = pt ? 'none' : ''; stageWrapper.style.aspectRatio = pt ? 'auto' : '';
     }
@@ -1354,14 +1357,15 @@
   WORLDS.forEach((Wd, i) => { Object.defineProperty(Wd, 'name', { get: () => LT('w' + (i + 1)) }); Object.defineProperty(Wd, 'gate', { get: () => LT('bossGate', { name: LT('bossN' + (i + 1)) }) }); });
   const STAGE_KIND = ['새 함정 익히기', '함정이 많아져요', '함정 옆 보석', '앞 월드 함정과 섞여요', '어둠이 출렁여요', '날씨가 바뀌어요', '어둠이 바짝 붙어 출발', '연속 돌파', '한밤의 추격', '성문 특별 규칙'];
   const QS = (location.search || '') + (location.hash || '');
-  const SIM_OWN = (/own=(premium|basic)/.exec(QS) || [])[1] || ''; // v3.1 웹 시험판: ?own=premium 또는 ?own=basic
-  const PREM = () => !!(save.own.premium || SIM_OWN === 'premium');
-  const NOADS = () => PREM() || !!(save.own.basic || SIM_OWN === 'basic');
+  const SIM_OWN = (typeof window !== 'undefined' && !!window.CTD_RELEASE) ? '' : ((/own=(premium|basic)/.exec(QS) || [])[1] || ''); // v3.1 웹 시험판: ?own=premium 또는 ?own=basic
+  const NOIAP = (typeof window !== 'undefined' && !!window.CTD_NOIAP) || /noiap/.test(QS); // v4.5 첫 출시: 결제 없음(광고만)
+  const PREM = () => !NOIAP && !!(save.own.premium || SIM_OWN === 'premium');
+  const NOADS = () => PREM() || (!NOIAP && !!(save.own.basic || SIM_OWN === 'basic'));
   // v4.2 보상 광고가 안 떠서 그냥 주는 건 하루 3번까지 (기기 날짜 기준, 다음 날 초기화)
   function rwFailOk() { const k = todayKey(); if (!save.adFail || save.adFail.d !== k) save.adFail = { d: k, n: 0 }; if (save.adFail.n >= 3) return false; save.adFail.n++; syncSave(); return true; }
   if (typeof window !== 'undefined') window.CTD_noAds = NOADS;
   const OPEN_ALL = !(typeof window !== 'undefined' && window.CTD_RELEASE) && !/locked=1/.test((location.search || '') + (location.hash || '')); // v2.2 프로토타입: 8개 월드·80스테이지 전부 열림
-  const MAP_ALL = /map=all/.test((location.search || '') + (location.hash || '')); // 미리보기: 전부 열고 색칠(저장 안 함)
+  const MAP_ALL = !(typeof window !== 'undefined' && !!window.CTD_RELEASE) && /map=all/.test((location.search || '') + (location.hash || '')); // 미리보기: 전부 열고 색칠(저장 안 함)
   let STAGE = null;   // { w, s } 지금 하는 스테이지 (일일 도전이면 null)
   let SC = null;      // 지금 스테이지 설정
   let mapView = -1;   // -1 = 전체 지도, 0~7 = 그 월드의 스테이지 지도
@@ -1559,7 +1563,7 @@
     $('map-avg').classList.toggle('hidden', w < 0);
     $('map-avg').textContent = LT('avg', { a: fmtAvg(avg) }) + (w >= 0 ? ' · ' + (promoted(w) ? LT('promoDone', { n: worldStars(w) }) : LT('promoStar', { n: worldStars(w) })) : '');
     const wb = $('ward-btn'); if (wb) wb.classList.toggle('dot', !!save.wardNew);
-    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.4</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
+    $('map-title').innerHTML = w < 0 ? `CHASE THE DARK<small>${LT('subTitle')} · v4.5</small>` : `${LT('worldN', { n: w + 1 })}<small>${WORLDS[w].name}</small>`;
     const n = w < 0 ? nextStage() : nextInWorld(w);
     const pb = $('play-btn');
     pb.classList.toggle('hidden', !n);
@@ -1718,7 +1722,7 @@
   function showWard() {
     save.wardNew = false; syncSave(); const wb = $('ward-btn'); if (wb) wb.classList.remove('dot');
     $('ward-t0').classList.toggle('on', wardTab === 0); $('ward-t1').classList.toggle('on', wardTab === 1);
-    const n = wardTab === 0 ? 12 : 13; let h = '';
+    const n = wardTab === 0 ? (NOIAP ? 8 : 12) : (NOIAP ? 9 : 13); let h = '';
     for (let i = 0; i < n; i++) {
       const wld = wardTab === 0 ? outfitWorld(i) : lampWorld(i), open = cosOpen(wld), on = wardTab === 0 ? save.cos.o === i : save.cos.l === i;
       const art = wardTab === 0 ? `<svg viewBox="-100 -120 200 220"><g transform="translate(-6 0)">${WARD_HERO(OUTFITS[i].c)}${WARD_ACC[OUTFITS[i].a] || ''}</g></svg>` : `<svg viewBox="-60 -70 120 110">${wardLampSVG(LAMPS[i])}</svg>`;
@@ -4726,7 +4730,7 @@
   $('daily-btn').onclick = () => { ensureAudio(); startRun(true); };
   $('endless-btn').onclick = () => {
     ensureAudio();
-    if (!endOpen()) { $('map-hint').textContent = LT('endLock'); return; }
+    if (!endOpen()) { $('map-hint').textContent = LT(NOIAP ? 'endLockN' : 'endLock'); return; }
     ENDLESS = true; STAGE = null; startRun(false);
   };
   $('next-btn').onclick = () => { ensureAudio(); const n = STAGE && nextAfter(STAGE.w, STAGE.s); if (n) leaveEnd(() => { STAGE = n; startRun(false); }); };
@@ -4778,12 +4782,13 @@
   // v3.1 결제: 앱에서는 window.CTD_IAP(셸)
   function iapMsg(k) { $('iap-msg').textContent = k ? LT(k) : ''; }
   function refreshPrem() {
+    $('prem-box').classList.toggle('noiap', NOIAP);
     const pr = PREM(), ba = !pr && NOADS();
     $('c-prem').classList.toggle('hidden', ba); $('c-basic').classList.toggle('hidden', pr || ba); $('c-up').classList.toggle('hidden', !ba);
     const bp = $('buy-prem'); bp.disabled = pr; bp.textContent = LT(pr ? 'ownedB' : 'buyB');
   }
   if (typeof window !== 'undefined') window.CTD_setOwned = (o) => {
-    if (!o) return; save.own.premium = !!o.premium; save.own.basic = !!o.basic; syncSave(); refreshPrem();
+    if (!o || NOIAP) return; save.own.premium = !!o.premium; save.own.basic = !!o.basic; syncSave(); refreshPrem();
     if (mode === 'menu' && !$('map-ov').classList.contains('hidden') && $('menu-ov').classList.contains('hidden')) showMap(mapView);
   };
   let iapBusy = false;
